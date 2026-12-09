@@ -214,6 +214,7 @@
                 Selected publications are grouped by research area below. Representative papers are <span class="highlight">highlighted</span>.
               </p>
               <nav aria-label="Research areas" style="margin:16px 0;line-height:1.8;">
+                <a href="#physical-ai">Physical AI</a> &nbsp; / &nbsp;
                 <a href="#facial-behavior-analysis">Facial Expression &amp; Behavior Analysis</a> &nbsp; / &nbsp;
                 <a href="#audio-visual-learning">Audio-Visual &amp; Multimodal Learning</a> &nbsp; / &nbsp;
                 <a href="#other-computer-vision-research">Other Computer Vision Research</a>
@@ -223,7 +224,55 @@
 
 </tr>
         </tbody></table>
-                <section aria-labelledby="facial-behavior-analysis">
+        <section aria-labelledby="physical-ai">
+          <h2 id="physical-ai" style="font-size:22px;font-weight:400;margin:28px 20px 8px;">Physical AI</h2>
+          <p style="margin:0 20px 8px;">World action models, latent-action learning, and robot control from video.</p>
+          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+          <tr id="relap-2026">
+            <td style="padding:20px;width:25%;vertical-align:middle">
+              <a href="images/ReLAP-2026.png"><img src="images/ReLAP-2026.png" width="300" alt="ReLAP overview: latent-action pretraining, recurrent prediction in JEPA space, and adaptation to robot control"></a>
+            </td>
+            <td style="padding:20px;width:75%;vertical-align:middle">
+              <a href="https://arxiv.org/abs/2611.22077">
+                <papertitle>ReLAP: Latent Action Pretraining through Recurrent Video Prediction in JEPA Space</papertitle>
+              </a>
+              <br>
+              <strong>R. Gnana Praveen</strong>, Ali Rouzbayani, Zhiying Jiang, Bidhan Roy
+              <br>
+              <em><font color="green"><strong>arXiv preprint, 2026</strong></font></em>
+              <br>
+              <a href="https://arxiv.org/abs/2611.22077">Paper</a> /
+              <a href="https://arxiv.org/pdf/2611.22077">PDF</a>
+              <p>
+                Learns temporally coherent latent actions from video without action labels through local and recurrent prediction in JEPA feature space, then transfers these representations to robot control.
+              </p>
+            </td>
+          </tr>
+          <tr id="worlddit-2026">
+            <td style="padding:20px;width:25%;vertical-align:middle">
+              <a href="images/WorldDiT-2026.png"><img src="images/WorldDiT-2026.png" width="300" alt="WorldDiT architecture: multimodal encoding and a shared diffusion transformer for action and future visual prediction"></a>
+            </td>
+            <td style="padding:20px;width:75%;vertical-align:middle">
+              <a href="https://arxiv.org/abs/2607.23909">
+                <papertitle>WorldDiT: A Unified Diffusion Architecture for World and Action Modeling</papertitle>
+              </a>
+              <br>
+              Sen Wang, <strong>R. Gnana Praveen</strong>, Bidhan Roy, Marcos Villagra
+              <br>
+              <em><font color="green"><strong>arXiv preprint, 2026</strong></font></em>
+              <br>
+              <a href="https://arxiv.org/abs/2607.23909">Paper</a> /
+              <a href="https://arxiv.org/pdf/2607.23909">PDF</a> /
+              <a href="https://huggingface.co/bageldotcom/worlddit">Model &amp; inference code</a>
+              <p>
+                Unifies robot action generation and future visual prediction in a shared diffusion transformer, using world modeling during training to improve robot control.
+              </p>
+            </td>
+          </tr>
+          </tbody></table>
+        </section>
+
+        <section aria-labelledby="facial-behavior-analysis">
           <h2 id="facial-behavior-analysis" style="font-size:22px;font-weight:400;margin:28px 20px 8px;">Facial Expression &amp; Behavior Analysis</h2>
           <p style="margin:0 20px 8px;">Weak supervision for facial expression and action unit analysis, pain intensity estimation, and spatiotemporal localization.</p>
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
@@ -594,18 +643,29 @@
           </tbody></table>
         </section>
         <section aria-labelledby="awards">
-          <h2 id="awards" style="font-size:22px;font-weight:400;margin:28px 20px 8px;">Selected Awards &amp; Recognition</h2>
+          <h2 id="awards" style="font-size:22px;font-weight:400;margin:28px 20px 8px;">Awards &amp; Recognition</h2>
           <ul style="margin:0 20px 16px;padding-left:20px;line-height:1.6;">
             <li style="margin-bottom:8px;"><strong>2026</strong> &mdash; <font color="red"><strong>Third place</strong></font>, <a href="https://robodojo-benchmark.com/leaderboard#robodojo">RoboDojo benchmark</a> (November 2026).</li>
-            <li style="margin-bottom:8px;"><strong>2025</strong> &mdash; <font color="red"><strong>Outstanding Reviewer</strong></font>, <a href="https://cvpr.thecvf.com/Conferences/2025/ProgramCommittee">CVPR2025</a>.</li>
+            <li style="margin-bottom:8px;"><strong>2025</strong> &mdash; <font color="red"><strong>Outstanding Reviewer Award (Top 5%)</strong></font>, <a href="https://cvpr.thecvf.com/Conferences/2025/ProgramCommittee">CVPR2025</a>.</li>
             <li style="margin-bottom:8px;"><strong>2025</strong> &mdash; <font color="red"><strong>Second place</strong></font>, valence-arousal challenge, 8th ABAW competition at CVPR2025. <a href="#united-we-stand-cvpr2025">Paper</a></li>
+            <li style="margin-bottom:8px;"><strong>2025</strong> &mdash; Selected for the <a href="https://smash.ung.si/"><font color="red"><strong>SMASH Postdoctoral Fellowship</strong></font></a>, cofunded by MSCA.</li>
             <li style="margin-bottom:8px;"><strong>2024</strong> &mdash; <font color="red"><strong>Best Poster Award</strong></font>, AI and Digital Health Symposium, Montreal. <a href="data/AIDH_Symp_PosterAwards_Oct2024_GPR.pdf">Award</a></li>
+            <li style="margin-bottom:8px;"><strong>2024</strong> &mdash; Research on joint cross-attention for audio-visual fusion <font color="red"><strong>featured in the IEEE Biometrics Newsletter</strong></font>. <a href="data/IEEEBiometricsNewsletter.pdf">Article</a></li>
             <li style="margin-bottom:8px;"><strong>2024</strong> &mdash; <font color="red"><strong>Second place</strong></font>, valence-arousal challenge, 6th ABAW competition at CVPR2024. <a href="#recursive-cross-modal-cvpr2024">Paper</a></li>
           </ul>
+          <details style="margin:0 20px 16px;line-height:1.6;">
+            <summary style="cursor:pointer;font-weight:700;">Earlier Awards &amp; Scholarships</summary>
+            <ul style="padding-left:20px;">
+              <li style="margin-bottom:8px;"><strong>2022</strong> &mdash; <font color="red"><strong>ÉTS Research Dissemination Substance Fellowship</strong></font>.</li>
+              <li style="margin-bottom:8px;"><strong>2018</strong> &mdash; <font color="red"><strong>FRQNT Research Scholarship</strong></font> for doctoral study at ÉTS, Canada.</li>
+              <li style="margin-bottom:8px;"><strong>2017</strong> &mdash; <font color="red"><strong>Spot Award</strong></font>, Synechron, for iris recognition using visible images.</li>
+              <li style="margin-bottom:8px;"><strong>2016</strong> &mdash; <font color="red"><strong>Go Extra Mile Award</strong></font>, Impartus Innovation, for automatic tagging of text queries.</li>
+            </ul>
+          </details>
         </section>
 
         <section aria-labelledby="talks">
-          <h2 id="talks" style="font-size:22px;font-weight:400;margin:28px 20px 8px;">Selected Talks &amp; Presentations</h2>
+          <h2 id="talks" style="font-size:22px;font-weight:400;margin:28px 20px 8px;">Talks &amp; Presentations</h2>
           <h3 style="font-size:16px;font-weight:700;margin:16px 20px 8px;">Invited Talks</h3>
           <ul style="margin:0 20px 16px;padding-left:20px;line-height:1.6;">
             <li style="margin-bottom:14px;">
