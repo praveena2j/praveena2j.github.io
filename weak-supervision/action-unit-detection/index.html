@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Facial action unit detection with limited labels | Facial affect research</title>
+<meta name="description" content="Compare sparse keyframe supervision on DISFA and BP4D. Distinguish facial action unit detection from intensity estimation when only 2% of frames are labelled.">
+<link rel="canonical" href="https://praveena2j.github.io/weak-supervision/action-unit-detection/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../guide.css">
+<link rel="stylesheet" href="../topics.css">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://praveena2j.github.io/weak-supervision/action-unit-detection/">
+<meta property="og:title" content="Facial action unit detection with limited labels">
+<meta property="og:description" content="Compare sparse keyframe supervision on DISFA and BP4D. Distinguish facial action unit detection from intensity estimation when only 2% of frames are labelled.">
+<meta property="og:image" content="https://praveena2j.github.io/weak-supervision/preview.png">
+<meta property="og:image:alt" content="Four forms of supervision for facial analysis">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://praveena2j.github.io/weak-supervision/action-unit-detection/", "name": "Facial action unit detection with limited labels", "description": "Compare sparse keyframe supervision on DISFA and BP4D. Distinguish facial action unit detection from intensity estimation when only 2% of frames are labelled.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "url": "https://praveena2j.github.io/weak-supervision/", "name": "Facial affect research"}, "citation": {"@type": "ScholarlyArticle", "@id": "https://doi.org/10.1109/TAFFC.2026.3677128", "name": "Weakly Supervised Learning for Facial Affective Behavior Analysis: A Review"}}</script>
+</head>
+<body class="topic" id="top">
+<a class="skip" href="#guide">Skip to guide</a>
+<header><div class="wrap nav">
+<a class="logo" href="../"><img src="../mark.svg" width="30" height="30" alt="">Facial affect research</a>
+<nav aria-label="Research guide"><a href="../#tools">Tools</a><a href="../#library">Papers</a><a href="../#benchmarks">Benchmarks</a><a href="#cite">Cite</a><a href="https://github.com/praveena2j/awesome-Weakly-Supervised-Facial-Behavior-Analysis">GitHub ↗</a></nav>
+</div></header>
+<main id="guide">
+<div class="hero"><div class="wrap intro">
+<div><p class="eyebrow">Research guide &nbsp; / &nbsp; IEEE TAFFC 2026</p>
+<h1>Facial action unit detection with limited labels</h1><p class="dek">Compare sparse keyframe supervision on DISFA and BP4D. Distinguish facial action unit detection from intensity estimation when only 2% of frames are labelled.</p>
+<div class="actions"><a href="../?task=AU&amp;setting=incomplete#library" class="btn solid">Find sparse AU studies →</a><a href="https://arxiv.org/html/2101.09858v7">Read the review ↗</a></div></div>
+<aside class="example"><p class="eyebrow">Experiment design</p>
+<h2>What do you need to predict?</h2><ul><li><b>Presence</b>Predict whether each action unit occurs. Report F1.</li><li><b>Intensity</b>Estimate strength. Check the rating scale, ICC variant and absolute error.</li><li><b>Missing labels</b>Leave unknown entries out of the supervised loss.</li></ul></aside></div></div>
+<div class="wrap">
+<section><h2>What does a 2% annotation budget buy?</h2>
+<p>For 5,000 training frames, a 2% budget buys 100 fully labelled frames. Spacing them every 50 frames leaves unlabelled neighbours that a temporal model can use. Random sampling can put several annotations in the same short event. Record the sampled IDs so another team can repeat the experiment.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Knowledge-Spreader · F1 (%) for action unit detection"><table class="numbers"><caption>Knowledge-Spreader · F1 (%) for action unit detection</caption><thead><tr><th scope="col">Label budget</th><th scope="col">BP4D</th><th scope="col">DISFA</th></tr></thead><tbody><tr><th scope="row">2% of frames</th><td>62.5</td><td>52.8</td></tr><tr><th scope="row">5% of frames</th><td>63.9</td><td>56.9</td></tr></tbody></table></div>
+<p class="source">Source · <a href="https://openaccess.thecvf.com/content/ICCV2023/papers/Li_Knowledge-Spreader_Learning_Semi-Supervised_Facial_Action_Dynamics_by_Consistifying_Knowledge_Granularity_ICCV_2023_paper.pdf">Li et al., ICCV 2023, Table 1 ↗</a></p>
+<p>Read down one dataset column to see what changes with the label budget. In a new experiment, reserve participants for testing before sampling training frames. Record the AU list, intensity threshold for presence and how per-AU F1 scores are averaged.</p></section><section><h2>Two studies with different targets</h2>
+<p>Knowledge-Spreader uses sparse keyframes for detection. Sanchez et al. sample frames at random for intensity estimation. Their shared annotation percentage hides differences in both sampling and prediction.</p><div class="sources"><article class="study"><div class="meta">
+<span class="tag incomplete">Incomplete</span>
+<b>ICCV · 2023</b></div>
+<h3><a href="https://openaccess.thecvf.com/content/ICCV2023/papers/Li_Knowledge-Spreader_Learning_Semi-Supervised_Facial_Action_Dynamics_by_Consistifying_Knowledge_Granularity_ICCV_2023_paper.pdf">Knowledge-Spreader: Learning Semi-Supervised Facial Action Dynamics by Consistifying Knowledge Granularity</a></h3>
+<p>Sparse keyframes with neighbouring unlabelled frames. Table 1 includes 2% and 5% labels on both BP4D and DISFA. Detection F1 varies with frame sampling and the labelled fraction. See Table 1 and Figure 6.</p></article><article class="study"><div class="meta">
+<span class="tag incomplete">Incomplete</span>
+<b>ACCV · 2020</b></div>
+<h3><a href="https://openaccess.thecvf.com/content/ACCV2020/papers/Sanchez_Semi-supervised_Facial_Action_Unit_Intensity_Estimation_with_Contrastive_Learning_ACCV_2020_paper.pdf">Semi-supervised Facial Action Unit Intensity Estimation with Contrastive Learning</a></h3>
+<p>2% of frames randomly labelled. ICC(3,1) and MAE. DISFA uses three subject-independent folds, BP4D uses official train and validation partitions.</p></article></div></section><section><h2>What if the extra images come from EmotioNet?</h2>
+<p>MLCR and WSRTL use labelled target training data with additional unlabelled images. This gives the model a different training signal from sparse target keyframes. The review compares 12 AUs on BP4D and eight on DISFA under three folds. The backbones differ, so the scores alone cannot isolate the effect of the learning rule.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Labelled target data plus unlabelled EmotioNet · F1 (%)"><table class="numbers"><caption>Labelled target data plus unlabelled EmotioNet · F1 (%)</caption><thead><tr><th scope="col">Method</th><th scope="col">BP4D</th><th scope="col">DISFA</th></tr></thead><tbody><tr><th scope="row"><a href="https://proceedings.neurips.cc/paper_files/paper/2019/hash/cf67355a3333e6e143439161adc2d82e-Abstract.html">MLCR</a> · <a href="https://github.com/nxsEdson/MLCR">Code</a></th><td>59.8</td><td>59.2</td></tr><tr><th scope="row"><a href="https://arxiv.org/abs/2204.00379">WSRTL</a></th><td>65.9</td><td>64.6</td></tr></tbody></table></div>
+<p class="source">Source · <a href="https://arxiv.org/html/2101.09858v7">Review, Table III ↗</a></p></section>
+<section id="cite"><h2>Cite the sources</h2>
+<p>Cite the review for its taxonomy and synthesis. Credit individual studies for methods, results and subsequent advances.</p>
+<p class="reference">R. Gnana Praveen, Patrick Cardinal and Eric Granger.
+<a href="https://doi.org/10.1109/TAFFC.2026.3677128">Weakly Supervised Learning for Facial Affective Behavior Analysis: A Review</a>. <em>IEEE Transactions on Affective Computing</em>, 17(2), 1521–1543, 2026.</p>
+<div class="actions"><a class="btn" href="../survey.bib" download>BibTeX ↓</a><a class="btn" href="../survey.ris" download>RIS ↓</a><a href="../#cite">View citation →</a></div></section>
+<section><h2>Explore more guides</h2><nav class="more" aria-label="Related topics"><a href="../facial-expression-recognition/">Expression recognition →</a><a href="../noisy-labels/">Noisy labels →</a><a href="../pain-estimation/">Pain intensity estimation →</a><a href="../datasets/">Dataset guide →</a><a href="../benchmarks/">Benchmark guide →</a><a href="../recent-advances/">Recent advances →</a></nav></section>
+</div></main>
+<footer><div class="wrap row"><a href="../">← Interactive bibliography</a><a href="https://github.com/praveena2j/awesome-Weakly-Supervised-Facial-Behavior-Analysis/issues/new">Suggest a correction ↗</a><a href="#top">Back to top ↑</a></div></footer>
+</body></html>

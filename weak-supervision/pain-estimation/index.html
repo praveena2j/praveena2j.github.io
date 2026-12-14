@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weakly supervised pain intensity estimation | Facial affect research</title>
+<meta name="description" content="Study video-level labels for facial pain intensity estimation on UNBC-McMaster. Compare WSDA and WSDA-OR with matched ordinal scales and subject splits.">
+<link rel="canonical" href="https://praveena2j.github.io/weak-supervision/pain-estimation/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../guide.css">
+<link rel="stylesheet" href="../topics.css">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://praveena2j.github.io/weak-supervision/pain-estimation/">
+<meta property="og:title" content="Weakly supervised pain intensity estimation">
+<meta property="og:description" content="Study video-level labels for facial pain intensity estimation on UNBC-McMaster. Compare WSDA and WSDA-OR with matched ordinal scales and subject splits.">
+<meta property="og:image" content="https://praveena2j.github.io/weak-supervision/preview.png">
+<meta property="og:image:alt" content="Four forms of supervision for facial analysis">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://praveena2j.github.io/weak-supervision/pain-estimation/", "name": "Weakly supervised pain intensity estimation", "description": "Study video-level labels for facial pain intensity estimation on UNBC-McMaster. Compare WSDA and WSDA-OR with matched ordinal scales and subject splits.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "url": "https://praveena2j.github.io/weak-supervision/", "name": "Facial affect research"}, "citation": {"@type": "ScholarlyArticle", "@id": "https://doi.org/10.1109/TAFFC.2026.3677128", "name": "Weakly Supervised Learning for Facial Affective Behavior Analysis: A Review"}}</script>
+</head>
+<body class="topic" id="top">
+<a class="skip" href="#guide">Skip to guide</a>
+<header><div class="wrap nav">
+<a class="logo" href="../"><img src="../mark.svg" width="30" height="30" alt="">Facial affect research</a>
+<nav aria-label="Research guide"><a href="../#tools">Tools</a><a href="../#library">Papers</a><a href="../#benchmarks">Benchmarks</a><a href="#cite">Cite</a><a href="https://github.com/praveena2j/awesome-Weakly-Supervised-Facial-Behavior-Analysis">GitHub ↗</a></nav>
+</div></header>
+<main id="guide">
+<div class="hero"><div class="wrap intro">
+<div><p class="eyebrow">Research guide &nbsp; / &nbsp; IEEE TAFFC 2026</p>
+<h1>Weakly supervised pain intensity estimation</h1><p class="dek">Study video-level labels for facial pain intensity estimation on UNBC-McMaster. Compare WSDA and WSDA-OR with matched ordinal scales and subject splits.</p>
+<div class="actions"><a href="../?task=Pain#library" class="btn solid">Browse pain studies →</a><a href="https://arxiv.org/html/2101.09858v7">Read the review ↗</a></div></div>
+<aside class="example"><p class="eyebrow">Experiment design</p>
+<h2>Which quantity does the label describe?</h2><ul><li><b>Presence</b>Whether a sequence contains a pain expression.</li><li><b>Peak</b>The largest frame-level score in a sequence.</li><li><b>Trajectory</b>How the score changes from frame to frame.</li></ul></aside></div></div>
+<div class="wrap">
+<section><h2>From a clip label to a frame estimate</h2>
+<p>A clip with frame scores of 0, 1, 4, 1 and 0 has the same peak as one with 4, 4, 4, 4 and 4. A single maximum leaves the time and duration of the expression unknown. This is why a sequence-level label provides only partial information for a frame-level model.</p>
+<p>The review’s regression example converts the Prkachin and Solomon Pain Intensity (PSPI) scale into six levels. Scores from 0 to 3 keep their values, 4–5 map to 4 and 6–15 map to 5. The maximum converted score supplies the sequence target. A separate observer’s clip rating may follow a different rule.</p>
+<p class="source">Source · <a href="https://arxiv.org/html/2101.09858v7">Review, Section V, regression protocols ↗</a></p></section><section><h2>Compare matched ordinal scales</h2>
+<p>Both entries use I3D features, a six-level target and leave-one-subject-out evaluation. Lower mean absolute error (MAE) indicates smaller errors on that scale. Pearson correlation (PCC) measures linear association. For intraclass correlation (ICC), check the exact agreement model before comparing with other studies.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="UNBC-McMaster · Published results"><table class="numbers"><caption>UNBC-McMaster · Published results</caption><thead><tr><th scope="col">Method</th><th scope="col">MAE ↓</th><th scope="col">PCC ↑</th><th scope="col">ICC ↑</th></tr></thead><tbody><tr><th scope="row"><a href="https://ieeexplore.ieee.org/abstract/document/9320216">WSDA</a></th><td>0.714</td><td>0.630</td><td>0.567</td></tr><tr><th scope="row"><a href="https://www.sciencedirect.com/science/article/abs/pii/S026288562100072X">WSDA-OR</a> · <a href="https://github.com/praveena2j/WSDAOR">Code</a></th><td>0.530</td><td>0.705</td><td>0.696</td></tr></tbody></table></div>
+<p class="source">Source · <a href="https://arxiv.org/html/2101.09858v7">Review, Table IV ↗</a></p>
+<p class="check"><b>Reproduction check.</b> Keep subjects separate across folds, document any source-domain data and preserve the conversion rule. An MAE on the original 0–15 scale has different units.</p></section><section><h2>Original studies</h2><div class="sources"><article class="study"><div class="meta">
+<span class="tag inexact">Inexact</span>
+<b>FG · 2020</b></div>
+<h3><a href="https://ieeexplore.ieee.org/abstract/document/9320216">Deep Weakly Supervised Domain Adaptation for Pain Localization in Videos</a></h3>
+<p>WSDA studies where pain expressions occur using weak supervision across domains. Check which source samples carry frame-level annotations. </p></article><article class="study"><div class="meta">
+<span class="tag inexact">Inexact</span>
+<b>IVC · 2021</b><a href="https://github.com/praveena2j/WSDAOR">Code ↗</a></div>
+<h3><a href="https://www.sciencedirect.com/science/article/abs/pii/S026288562100072X">Deep domain adaptation with ordinal regression for pain assessment using weakly-labeled videos</a></h3>
+<p>WSDA-OR models the ordering of intensity ratings. Inspect how the model encodes adjacent levels and converts predictions back to scores. </p></article></div></section>
+<section id="cite"><h2>Cite the sources</h2>
+<p>Cite the review for its taxonomy and synthesis. Credit individual studies for methods, results and subsequent advances.</p>
+<p class="reference">R. Gnana Praveen, Patrick Cardinal and Eric Granger.
+<a href="https://doi.org/10.1109/TAFFC.2026.3677128">Weakly Supervised Learning for Facial Affective Behavior Analysis: A Review</a>. <em>IEEE Transactions on Affective Computing</em>, 17(2), 1521–1543, 2026.</p>
+<div class="actions"><a class="btn" href="../survey.bib" download>BibTeX ↓</a><a class="btn" href="../survey.ris" download>RIS ↓</a><a href="../#cite">View citation →</a></div></section>
+<section><h2>Explore more guides</h2><nav class="more" aria-label="Related topics"><a href="../facial-expression-recognition/">Expression recognition →</a><a href="../action-unit-detection/">Action unit detection →</a><a href="../noisy-labels/">Noisy labels →</a><a href="../datasets/">Dataset guide →</a><a href="../benchmarks/">Benchmark guide →</a><a href="../recent-advances/">Recent advances →</a></nav></section>
+</div></main>
+<footer><div class="wrap row"><a href="../">← Interactive bibliography</a><a href="https://github.com/praveena2j/awesome-Weakly-Supervised-Facial-Behavior-Analysis/issues/new">Suggest a correction ↗</a><a href="#top">Back to top ↑</a></div></footer>
+</body></html>

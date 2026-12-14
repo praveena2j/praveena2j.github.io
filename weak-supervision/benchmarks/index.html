@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Facial behavior analysis benchmarks | Facial affect research</title>
+<meta name="description" content="Interpret reported accuracy, F1, MAE and correlation across expression recognition, action unit detection and pain estimation. Check protocols before comparing scores.">
+<link rel="canonical" href="https://praveena2j.github.io/weak-supervision/benchmarks/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../guide.css">
+<link rel="stylesheet" href="../topics.css">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://praveena2j.github.io/weak-supervision/benchmarks/">
+<meta property="og:title" content="Facial behavior analysis benchmarks">
+<meta property="og:description" content="Interpret reported accuracy, F1, MAE and correlation across expression recognition, action unit detection and pain estimation. Check protocols before comparing scores.">
+<meta property="og:image" content="https://praveena2j.github.io/weak-supervision/preview.png">
+<meta property="og:image:alt" content="Four forms of supervision for facial analysis">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://praveena2j.github.io/weak-supervision/benchmarks/", "name": "Facial behavior analysis benchmarks", "description": "Interpret reported accuracy, F1, MAE and correlation across expression recognition, action unit detection and pain estimation. Check protocols before comparing scores.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "url": "https://praveena2j.github.io/weak-supervision/", "name": "Facial affect research"}, "citation": {"@type": "ScholarlyArticle", "@id": "https://doi.org/10.1109/TAFFC.2026.3677128", "name": "Weakly Supervised Learning for Facial Affective Behavior Analysis: A Review"}}</script>
+</head>
+<body class="topic" id="top">
+<a class="skip" href="#guide">Skip to guide</a>
+<header><div class="wrap nav">
+<a class="logo" href="../"><img src="../mark.svg" width="30" height="30" alt="">Facial affect research</a>
+<nav aria-label="Research guide"><a href="../#tools">Tools</a><a href="../#library">Papers</a><a href="../#benchmarks">Benchmarks</a><a href="#cite">Cite</a><a href="https://github.com/praveena2j/awesome-Weakly-Supervised-Facial-Behavior-Analysis">GitHub ↗</a></nav>
+</div></header>
+<main id="guide">
+<div class="hero"><div class="wrap intro">
+<div><p class="eyebrow">Research guide &nbsp; / &nbsp; IEEE TAFFC 2026</p>
+<h1>Facial behavior analysis benchmarks</h1><p class="dek">Interpret reported accuracy, F1, MAE and correlation across expression recognition, action unit detection and pain estimation. Check protocols before comparing scores.</p>
+<div class="actions"><a href="../#protocol-check" class="btn solid">Check a comparison →</a><a href="https://arxiv.org/html/2101.09858v7">Read the review ↗</a></div></div>
+<aside class="example"><p class="eyebrow">Experiment design</p>
+<h2>Do these results belong together?</h2><ul><li><b>Same target?</b>Match the dataset, labels, classes and unit of prediction.</li><li><b>Same training budget?</b>Check labelled subsets, additional data and pretraining.</li><li><b>Same measurement?</b>Align splits, metrics and averaging rules.</li></ul></aside></div></div>
+<div class="wrap">
+<section><h2>A comparison that changes two things at once</h2>
+<p>Consider two F1 values from DISFA. One model learns from a small fraction of labelled keyframes. The other has access to labelled target data and unlabelled external images. The numbers share a metric and dataset, but the training resources differ.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="DISFA · Two different training settings"><table class="wide"><caption>DISFA · Two different training settings</caption><thead><tr><th scope="col">Method</th><th scope="col">F1 (%)</th><th scope="col">Training signal</th></tr></thead><tbody><tr><th scope="row"><a href="https://openaccess.thecvf.com/content/ICCV2023/papers/Li_Knowledge-Spreader_Learning_Semi-Supervised_Facial_Action_Dynamics_by_Consistifying_Knowledge_Granularity_ICCV_2023_paper.pdf">Knowledge-Spreader</a></th><td>52.8</td><td>2% labels, sparse keyframes, neighbouring frames unlabelled.</td></tr><tr><th scope="row"><a href="https://proceedings.neurips.cc/paper_files/paper/2019/hash/cf67355a3333e6e143439161adc2d82e-Abstract.html">MLCR</a> · <a href="https://github.com/nxsEdson/MLCR">Code</a></th><td>59.2</td><td>8 AUs, 3 folds, target training labels + unlabelled EmotioNet. Backbones differ.</td></tr></tbody></table></div>
+<p class="source">Sources · <a href="https://openaccess.thecvf.com/content/ICCV2023/papers/Li_Knowledge-Spreader_Learning_Semi-Supervised_Facial_Action_Dynamics_by_Consistifying_Knowledge_Granularity_ICCV_2023_paper.pdf">Li et al., Table 1</a> and <a href="https://arxiv.org/html/2101.09858v7">Review, Table III</a></p>
+<p class="check"><b>A more informative comparison.</b> Fix the labelled frame IDs and external data for both methods, train each on the same folds and report per-AU scores and variation across runs.</p></section><section><h2>Pick a metric that answers the question</h2><div class="fields"><div><h3>Expression accuracy</h3><p>What fraction of test images received the target class? Check class balance and report the set of candidate classes.</p></div><div><h3>AU detection F1</h3><p>How do precision and recall balance for each action unit? State the presence threshold and macro or micro averaging.</p></div><div><h3>Intensity error</h3><p>How far are predictions from the target ratings? Keep MAE in the units of the scale and report the ICC variant separately.</p></div></div></section><section><h2>Take the evidence with you</h2>
+<p>The 24 reported values include a source table and original method link for each entry. They are transcribed from publications. Recheck the original papers for training details and cite them when reporting individual scores.</p>
+<div class="actions"><a href="../benchmarks.csv" class="btn">Results CSV ↓</a><a href="../#benchmarks">See all result tables →</a></div></section>
+<section id="cite"><h2>Cite the sources</h2>
+<p>Cite the review for its taxonomy and synthesis. Credit individual studies for methods, results and subsequent advances.</p>
+<p class="reference">R. Gnana Praveen, Patrick Cardinal and Eric Granger.
+<a href="https://doi.org/10.1109/TAFFC.2026.3677128">Weakly Supervised Learning for Facial Affective Behavior Analysis: A Review</a>. <em>IEEE Transactions on Affective Computing</em>, 17(2), 1521–1543, 2026.</p>
+<div class="actions"><a class="btn" href="../survey.bib" download>BibTeX ↓</a><a class="btn" href="../survey.ris" download>RIS ↓</a><a href="../#cite">View citation →</a></div></section>
+<section><h2>Explore more guides</h2><nav class="more" aria-label="Related topics"><a href="../facial-expression-recognition/">Expression recognition →</a><a href="../action-unit-detection/">Action unit detection →</a><a href="../noisy-labels/">Noisy labels →</a><a href="../pain-estimation/">Pain intensity estimation →</a><a href="../datasets/">Dataset guide →</a><a href="../recent-advances/">Recent advances →</a></nav></section>
+</div></main>
+<footer><div class="wrap row"><a href="../">← Interactive bibliography</a><a href="https://github.com/praveena2j/awesome-Weakly-Supervised-Facial-Behavior-Analysis/issues/new">Suggest a correction ↗</a><a href="#top">Back to top ↑</a></div></footer>
+</body></html>

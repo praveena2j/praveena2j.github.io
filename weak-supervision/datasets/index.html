@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Facial behavior analysis datasets | Facial affect research</title>
+<meta name="description" content="Choose among RAF-DB, FER+, BP4D, DISFA and UNBC-McMaster by prediction target, label availability and evaluation protocol.">
+<link rel="canonical" href="https://praveena2j.github.io/weak-supervision/datasets/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../guide.css">
+<link rel="stylesheet" href="../topics.css">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://praveena2j.github.io/weak-supervision/datasets/">
+<meta property="og:title" content="Facial behavior analysis datasets">
+<meta property="og:description" content="Choose among RAF-DB, FER+, BP4D, DISFA and UNBC-McMaster by prediction target, label availability and evaluation protocol.">
+<meta property="og:image" content="https://praveena2j.github.io/weak-supervision/preview.png">
+<meta property="og:image:alt" content="Four forms of supervision for facial analysis">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://praveena2j.github.io/weak-supervision/datasets/", "name": "Facial behavior analysis datasets", "description": "Choose among RAF-DB, FER+, BP4D, DISFA and UNBC-McMaster by prediction target, label availability and evaluation protocol.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "url": "https://praveena2j.github.io/weak-supervision/", "name": "Facial affect research"}, "citation": {"@type": "ScholarlyArticle", "@id": "https://doi.org/10.1109/TAFFC.2026.3677128", "name": "Weakly Supervised Learning for Facial Affective Behavior Analysis: A Review"}}</script>
+</head>
+<body class="topic" id="top">
+<a class="skip" href="#guide">Skip to guide</a>
+<header><div class="wrap nav">
+<a class="logo" href="../"><img src="../mark.svg" width="30" height="30" alt="">Facial affect research</a>
+<nav aria-label="Research guide"><a href="../#tools">Tools</a><a href="../#library">Papers</a><a href="../#benchmarks">Benchmarks</a><a href="#cite">Cite</a><a href="https://github.com/praveena2j/awesome-Weakly-Supervised-Facial-Behavior-Analysis">GitHub ↗</a></nav>
+</div></header>
+<main id="guide">
+<div class="hero"><div class="wrap intro">
+<div><p class="eyebrow">Research guide &nbsp; / &nbsp; IEEE TAFFC 2026</p>
+<h1>Facial behavior analysis datasets</h1><p class="dek">Choose among RAF-DB, FER+, BP4D, DISFA and UNBC-McMaster by prediction target, label availability and evaluation protocol.</p>
+<div class="actions"><a href="../#dataset-comparison" class="btn solid">Compare datasets →</a><a href="https://arxiv.org/html/2101.09858v7">Read the review ↗</a></div></div>
+<aside class="example"><p class="eyebrow">Experiment design</p>
+<h2>Start with the unit of annotation</h2><ul><li><b>An image</b>A class or a distribution of votes.</li><li><b>A frame</b>One or more facial actions with separate labels.</li><li><b>A sequence</b>A single label summarising many frames.</li></ul></aside></div></div>
+<div class="wrap">
+<section><h2>Which dataset fits your experiment?</h2>
+<p>The same collection can support several tasks. The examples below use specific settings from the review. Select a dataset to see published results and their sources.</p><div class="scroll" tabindex="0" role="region" aria-label="Five datasets and example protocols"><table class="wide"><caption>Five datasets and example protocols</caption><thead><tr><th scope="col">Dataset</th><th scope="col">Prediction</th><th scope="col">Check before comparing</th></tr></thead><tbody><tr><th scope="row"><a href="../?compare=RAF-DB#benchmarks">RAF-DB</a></th><td>Expression category</td><td>Seven classes in Table II. Keep compound expression experiments separate.</td></tr><tr><th scope="row"><a href="../?compare=FER%2B#benchmarks">FER+</a></th><td>Expression category or votes</td><td>Eight classes in Table II. Specify how crowd votes become a target.</td></tr><tr><th scope="row"><a href="../?compare=BP4D#benchmarks">BP4D</a></th><td>Action unit presence</td><td>The three-fold comparison uses 12 AUs. Check whether external images are included.</td></tr><tr><th scope="row"><a href="../?compare=DISFA#benchmarks">DISFA</a></th><td>Action unit presence or intensity</td><td>The eight-AU detection protocol uses a threshold of 2. Preserve the scale for intensity estimation.</td></tr><tr><th scope="row"><a href="../?compare=UNBC-McMaster#benchmarks">UNBC-McMaster</a></th><td>Pain expression intensity</td><td>Check the ordinal mapping, sequence aggregation and held-out subjects.</td></tr></tbody></table></div><p class="source">Source · <a href="https://arxiv.org/html/2101.09858v7">Review, Sections II, IV and V ↗</a></p></section><section><h2>Count annotation effort consistently</h2>
+<p>Consider 100 frames with 12 action units per frame. A complete label matrix has 1,200 entries. Labelling two whole frames and labelling one action unit on 24 different frames each produces 24 entries, or 2%. Only the first plan reveals all co-occurrences in a labelled frame.</p>
+<p>When you publish a percentage, specify its denominator and whether annotators selected frames at random, at regular intervals or around peaks.</p></section><section><h2>Build a comparable subset</h2><div class="fields"><div><h3>Partition first</h3><p>Separate participants before sampling. Keep identities, clips and neighbouring frames in their assigned split.</p></div><div><h3>Fix the target</h3><p>Save the exact categories, action units or intensity mapping and document ambiguous or excluded cases.</p></div><div><h3>Share the recipe</h3><p>Record seeds, fold definitions and selection rules. Check dataset terms before distributing any annotations or sample IDs.</p></div></div></section>
+<section id="cite"><h2>Cite the sources</h2>
+<p>Cite the review for its taxonomy and synthesis. Credit individual studies for methods, results and subsequent advances.</p>
+<p class="reference">R. Gnana Praveen, Patrick Cardinal and Eric Granger.
+<a href="https://doi.org/10.1109/TAFFC.2026.3677128">Weakly Supervised Learning for Facial Affective Behavior Analysis: A Review</a>. <em>IEEE Transactions on Affective Computing</em>, 17(2), 1521–1543, 2026.</p>
+<div class="actions"><a class="btn" href="../survey.bib" download>BibTeX ↓</a><a class="btn" href="../survey.ris" download>RIS ↓</a><a href="../#cite">View citation →</a></div></section>
+<section><h2>Explore more guides</h2><nav class="more" aria-label="Related topics"><a href="../facial-expression-recognition/">Expression recognition →</a><a href="../action-unit-detection/">Action unit detection →</a><a href="../noisy-labels/">Noisy labels →</a><a href="../pain-estimation/">Pain intensity estimation →</a><a href="../benchmarks/">Benchmark guide →</a><a href="../recent-advances/">Recent advances →</a></nav></section>
+</div></main>
+<footer><div class="wrap row"><a href="../">← Interactive bibliography</a><a href="https://github.com/praveena2j/awesome-Weakly-Supervised-Facial-Behavior-Analysis/issues/new">Suggest a correction ↗</a><a href="#top">Back to top ↑</a></div></footer>
+</body></html>

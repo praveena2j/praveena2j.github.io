@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recent advances in weakly supervised facial analysis | Facial affect research</title>
+<meta name="description" content="Explore 16 selected 2026 studies on expression recognition and facial action units, with notes on annotation assumptions, comparisons and preprints.">
+<link rel="canonical" href="https://praveena2j.github.io/weak-supervision/recent-advances/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../guide.css">
+<link rel="stylesheet" href="../topics.css">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://praveena2j.github.io/weak-supervision/recent-advances/">
+<meta property="og:title" content="Recent advances in weakly supervised facial analysis">
+<meta property="og:description" content="Explore 16 selected 2026 studies on expression recognition and facial action units, with notes on annotation assumptions, comparisons and preprints.">
+<meta property="og:image" content="https://praveena2j.github.io/weak-supervision/preview.png">
+<meta property="og:image:alt" content="Four forms of supervision for facial analysis">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://praveena2j.github.io/weak-supervision/recent-advances/", "name": "Recent advances in weakly supervised facial analysis", "description": "Explore 16 selected 2026 studies on expression recognition and facial action units, with notes on annotation assumptions, comparisons and preprints.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "url": "https://praveena2j.github.io/weak-supervision/", "name": "Facial affect research"}, "citation": {"@type": "ScholarlyArticle", "@id": "https://doi.org/10.1109/TAFFC.2026.3677128", "name": "Weakly Supervised Learning for Facial Affective Behavior Analysis: A Review"}}</script>
+</head>
+<body class="topic" id="top">
+<a class="skip" href="#guide">Skip to guide</a>
+<header><div class="wrap nav">
+<a class="logo" href="../"><img src="../mark.svg" width="30" height="30" alt="">Facial affect research</a>
+<nav aria-label="Research guide"><a href="../#tools">Tools</a><a href="../#library">Papers</a><a href="../#benchmarks">Benchmarks</a><a href="#cite">Cite</a><a href="https://github.com/praveena2j/awesome-Weakly-Supervised-Facial-Behavior-Analysis">GitHub ↗</a></nav>
+</div></header>
+<main id="guide">
+<div class="hero"><div class="wrap intro">
+<div><p class="eyebrow">Research guide &nbsp; / &nbsp; IEEE TAFFC 2026</p>
+<h1>Recent advances in weakly supervised facial analysis</h1><p class="dek">Explore 16 selected 2026 studies on expression recognition and facial action units, with notes on annotation assumptions, comparisons and preprints.</p>
+<div class="actions"><a href="../?year=2026#library" class="btn solid">Filter 2026 studies →</a><a href="https://arxiv.org/html/2101.09858v7">Read the review ↗</a></div></div>
+<aside class="example"><p class="eyebrow">Experiment design</p>
+<h2>How to read this update</h2><ul><li><b>Coverage</b>The selection extends the review and includes overlapping publication dates.</li><li><b>Status</b>Entries marked arXiv are listed as preprints.</li><li><b>Sources</b>Each title links to the original research record.</li></ul></aside></div></div>
+<div class="wrap">
+<section><h2>Three questions for 2026 studies</h2>
+<p>Two studies may both use unlabelled faces while giving the model very different hints. A shared representation can transfer information from another task. A text description supplies information about what to look for. A teacher may decide which existing labels to revise.</p><div class="fields"><div><h3>Missing labels</h3><p>Which tasks are annotated on the same frame? Check how much additional data the model receives.</p></div><div><h3>Label reliability</h3><p>Did annotators disagree, or did the experiment artificially flip labels? Distinguish peak accuracy from the final checkpoint.</p></div><div><h3>Text supervision</h3><p>Who wrote the descriptions? Check whether the model saw labelled examples from the target dataset during fine-tuning.</p></div></div></section><section><h2>Partial labels and extra data</h2><div class="sources"><article class="study"><div class="meta">
+<span class="tag incomplete">Incomplete</span>
+<b>arXiv · 2026</b></div>
+<h3><a href="https://arxiv.org/abs/2607.16285">A Shared Latent for Partially-Labeled Multi-Task Facial Affect Recognition</a></h3>
+<p>Only a subset of frames carries all three task labels. Compare per-task metrics separately and check how evaluation splits influence source selection.</p></article><article class="study"><div class="meta">
+<span class="tag incomplete">Incomplete</span>
+<b>IEEE TPAMI · 2026</b></div>
+<h3><a href="https://doi.org/10.1109/tpami.2025.3612953">An Enhanced Adaptive Confidence Margin for Semi-Supervised Facial Expression Recognition</a></h3>
+<p>An adaptive margin partitions unlabelled examples for semi-supervised learning. Distinguish within-dataset and cross-dataset unlabelled pools.</p></article><article class="study"><div class="meta">
+<span class="tag incomplete">Incomplete</span>
+<b>Neurocomputing · 2026</b></div>
+<h3><a href="https://doi.org/10.1016/j.neucom.2026.133796">Bridging the gaps: Utilizing unlabeled face recognition datasets to boost semi-supervised facial expression recognition</a></h3>
+<p>Unlabelled face recognition data augment expression training. Document both the labelled fraction and external data source.</p></article><article class="study"><div class="meta">
+<span class="tag incomplete">Incomplete</span>
+<b>arXiv · 2026</b></div>
+<h3><a href="https://arxiv.org/abs/2601.05556">Semi-Supervised Facial Expression Recognition based on Dynamic Threshold and Negative Learning</a></h3>
+<p>Dynamic thresholding and negative learning exploit unlabelled data. Record the labelled subset and threshold schedule.</p></article></div></section><section><h2>Uncertainty and noise</h2><div class="sources"><article class="study"><div class="meta">
+<span class="tag inaccurate">Inaccurate</span>
+<b>IEEE SMC · 2026</b></div>
+<h3><a href="https://doi.org/10.1109/smc63593.2026.11788932">A Dual-Branch Heterogeneous Network Approach for Facial Expression Recognition with Noisy Labels</a></h3>
+<p>Physical occlusion and noisy labels are addressed jointly. Distinguish image corruption from changes to the annotations.</p></article><article class="study"><div class="meta">
+<span class="tag inaccurate">Inaccurate</span>
+<b>CVPR · 2026</b></div>
+<h3><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Yang_Dynamic_Label_Noise_Suppression_with_Optimal_Teacher_Pool_for_Facial_CVPR_2026_paper.pdf">Dynamic Label Noise Suppression with Optimal Teacher Pool for Facial Expression Recognition</a></h3>
+<p>The paper tests symmetric noise at 10%, 20% and 30%. Separate symmetric and asymmetric corruption and keep validation budgets fixed.</p></article><article class="study"><div class="meta">
+<span class="tag inaccurate">Inaccurate</span>
+<b>Journal of Imaging · 2026</b></div>
+<h3><a href="https://doi.org/10.3390/jimaging12080350">Frequency-Guided Expert Modulation for Noisy-Label Facial Expression Recognition</a></h3>
+<p>The experiments include symmetric label noise. Match the noise level and image degradation.</p></article><article class="study"><div class="meta">
+<span class="tag inaccurate">Inaccurate</span>
+<b>IEEE TAFFC · 2026</b></div>
+<h3><a href="https://doi.org/10.1109/taffc.2026.3683177">Label Distribution Learning for Facial Expression Recognition Based on Multi-Granularity Perception</a></h3>
+<p>Multi-granularity representations inform expression label distributions. Match label aggregation and task-specific partitions.</p></article><article class="study"><div class="meta">
+<span class="tag inaccurate">Inaccurate</span>
+<b>Scientific Reports · 2026</b></div>
+<h3><a href="https://doi.org/10.1038/s41598-026-71490-6">PCD-Net: prior-context collaborative learning for robust facial expression recognition under noisy labels</a></h3>
+<p>Training targets noisy annotations and class imbalance. Record the class distribution and noise schedule.</p></article><article class="study"><div class="meta">
+<span class="tag inaccurate">Inaccurate</span>
+<b>IEEE TMM · 2026</b></div>
+<h3><a href="https://doi.org/10.1109/tmm.2026.3672285">PEGCL: Pseudo-Entropy Guided Complementary Learning for Robust Facial Expression Recognition Under Label Noise</a></h3>
+<p>Complementary learning addresses unreliable expression labels. Report both the noise type and label corruption rate.</p></article><article class="study"><div class="meta">
+<span class="tag inaccurate">Inaccurate</span>
+<b>ACII · 2026</b></div>
+<h3><a href="https://doi.org/10.1109/acii71584.2026.11799224">TRUEFER: Teacher-Guided Robust Uncertainty Estimation for Facial Expression Recognition</a></h3>
+<p>Teacher guidance selectively updates uncertain targets. Distinguish final accuracy from peak accuracy during training.</p></article></div></section><section><h2>Language and visual supervision</h2><div class="sources"><article class="study"><div class="meta">
+<span class="tag indirect">Indirect</span>
+<b>IEEE TAFFC · 2026</b></div>
+<h3><a href="https://doi.org/10.1109/taffc.2026.3665903">Hierarchical Vision-Language Interaction for Facial Action Unit Detection</a></h3>
+<p>A language model generates AU descriptions for the visual model. Document the source of the descriptions and any labelled fine-tuning.</p></article><article class="study"><div class="meta">
+<span class="tag indirect">Indirect</span>
+<b>ACM MM · 2026</b></div>
+<h3><a href="https://doi.org/10.1145/3767308.3835444">HS-CLIP: Hierarchy-aligned Stage-wise CLIP Adaptation for Dynamic Facial Expression Recognition</a></h3>
+<p>Stage-specific CLIP adaptation uses vision-language priors. Match the video dataset, adaptation strategy and prompt inputs.</p></article><article class="study"><div class="meta">
+<span class="tag indirect">Indirect</span>
+<b>arXiv · 2026</b></div>
+<h3><a href="https://arxiv.org/abs/2605.19821">LaCoVL-FER: Landmark-Guided Contrastive Learning Network with Vision-Language Enhancement for Facial Expression Recognition</a></h3>
+<p>Language and landmark cues guide facial expression representations. Identify the external landmark and language models.</p></article><article class="study"><div class="meta">
+<span class="tag indirect">Indirect</span>
+<b>IEEE TIP · 2026</b></div>
+<h3><a href="https://doi.org/10.1109/tip.2026.3675883">Multi-Granularity Facial Emotional Representation With Unlabeled Data and Textual Supervision</a></h3>
+<p>Textual supervision and unlabelled data support expression and AU learning. Compare expression classification and AU detection separately.</p></article><article class="study"><div class="meta">
+<span class="tag indirect">Indirect</span>
+<b>ACM TOMM · 2026</b></div>
+<h3><a href="https://doi.org/10.1145/3786789">PE-CLIP: A Parameter-Efficient Fine-Tuning of Vision Language Models for Dynamic Facial Expression Recognition</a></h3>
+<p>AU descriptions guide prompt learning for dynamic expressions. Record which visual and text parameters are trainable.</p></article></div></section>
+<section id="cite"><h2>Cite the sources</h2>
+<p>Cite the review for its taxonomy and synthesis. Credit individual studies for methods, results and subsequent advances.</p>
+<p class="reference">R. Gnana Praveen, Patrick Cardinal and Eric Granger.
+<a href="https://doi.org/10.1109/TAFFC.2026.3677128">Weakly Supervised Learning for Facial Affective Behavior Analysis: A Review</a>. <em>IEEE Transactions on Affective Computing</em>, 17(2), 1521–1543, 2026.</p>
+<div class="actions"><a class="btn" href="../survey.bib" download>BibTeX ↓</a><a class="btn" href="../survey.ris" download>RIS ↓</a><a href="../#cite">View citation →</a></div></section>
+<section><h2>Explore more guides</h2><nav class="more" aria-label="Related topics"><a href="../facial-expression-recognition/">Expression recognition →</a><a href="../action-unit-detection/">Action unit detection →</a><a href="../noisy-labels/">Noisy labels →</a><a href="../pain-estimation/">Pain intensity estimation →</a><a href="../datasets/">Dataset guide →</a><a href="../benchmarks/">Benchmark guide →</a></nav></section>
+</div></main>
+<footer><div class="wrap row"><a href="../">← Interactive bibliography</a><a href="https://github.com/praveena2j/awesome-Weakly-Supervised-Facial-Behavior-Analysis/issues/new">Suggest a correction ↗</a><a href="#top">Back to top ↑</a></div></footer>
+</body></html>

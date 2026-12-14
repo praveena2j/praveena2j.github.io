@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Facial expression recognition with noisy labels | Facial affect research</title>
+<meta name="description" content="Compare five methods for noisy facial expression labels on RAF-DB and FER+. Separate uncertainty in crowd annotations from deliberately corrupted labels.">
+<link rel="canonical" href="https://praveena2j.github.io/weak-supervision/noisy-labels/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../guide.css">
+<link rel="stylesheet" href="../topics.css">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://praveena2j.github.io/weak-supervision/noisy-labels/">
+<meta property="og:title" content="Facial expression recognition with noisy labels">
+<meta property="og:description" content="Compare five methods for noisy facial expression labels on RAF-DB and FER+. Separate uncertainty in crowd annotations from deliberately corrupted labels.">
+<meta property="og:image" content="https://praveena2j.github.io/weak-supervision/preview.png">
+<meta property="og:image:alt" content="Four forms of supervision for facial analysis">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://praveena2j.github.io/weak-supervision/noisy-labels/", "name": "Facial expression recognition with noisy labels", "description": "Compare five methods for noisy facial expression labels on RAF-DB and FER+. Separate uncertainty in crowd annotations from deliberately corrupted labels.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "url": "https://praveena2j.github.io/weak-supervision/", "name": "Facial affect research"}, "citation": {"@type": "ScholarlyArticle", "@id": "https://doi.org/10.1109/TAFFC.2026.3677128", "name": "Weakly Supervised Learning for Facial Affective Behavior Analysis: A Review"}}</script>
+</head>
+<body class="topic" id="top">
+<a class="skip" href="#guide">Skip to guide</a>
+<header><div class="wrap nav">
+<a class="logo" href="../"><img src="../mark.svg" width="30" height="30" alt="">Facial affect research</a>
+<nav aria-label="Research guide"><a href="../#tools">Tools</a><a href="../#library">Papers</a><a href="../#benchmarks">Benchmarks</a><a href="#cite">Cite</a><a href="https://github.com/praveena2j/awesome-Weakly-Supervised-Facial-Behavior-Analysis">GitHub ↗</a></nav>
+</div></header>
+<main id="guide">
+<div class="hero"><div class="wrap intro">
+<div><p class="eyebrow">Research guide &nbsp; / &nbsp; IEEE TAFFC 2026</p>
+<h1>Facial expression recognition with noisy labels</h1><p class="dek">Compare five methods for noisy facial expression labels on RAF-DB and FER+. Separate uncertainty in crowd annotations from deliberately corrupted labels.</p>
+<div class="actions"><a href="../?task=Expression&amp;setting=inaccurate#library" class="btn solid">Find noisy-label studies →</a><a href="https://arxiv.org/html/2101.09858v7">Read the review ↗</a></div></div>
+<aside class="example"><p class="eyebrow">Experiment design</p>
+<h2>Where does uncertainty enter?</h2><ul><li><b>Annotators disagree</b>Compare vote distributions and hard labels.</li><li><b>Labels were flipped</b>State the rate and the rule for class changes.</li><li><b>Predictions supply labels</b>Track errors introduced during training.</li></ul></aside></div></div>
+<div class="wrap">
+<section><h2>Does the same method lead on both datasets?</h2>
+<p>For these five methods, SLS reports the highest accuracy on RAF-DB and EAC on FER+. All ten entries use ResNet-18 and the standard partitions. The seven-class and eight-class tasks differ, so compare within each column.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Natural label uncertainty · Accuracy (%)"><table class="numbers"><caption>Natural label uncertainty · Accuracy (%)</caption><thead><tr><th scope="col">Method</th><th scope="col">RAF-DB · 7 classes</th><th scope="col">FER+ · 8 classes</th></tr></thead><tbody><tr><th scope="row"><a href="https://openaccess.thecvf.com/content_CVPR_2020/html/Wang_Suppressing_Uncertainties_for_Large-Scale_Facial_Expression_Recognition_CVPR_2020_paper.html">SCN</a> · <a href="https://github.com/kaiwang960112/Self-Cure-Network">Code</a></th><td>87.03</td><td>89.35</td></tr><tr><th scope="row"><a href="https://openaccess.thecvf.com/content/CVPR2021/html/She_Dive_Into_Ambiguity_Latent_Distribution_Mining_and_Pairwise_Uncertainty_Estimation_CVPR_2021_paper.html">DMUE</a></th><td>88.76</td><td>88.64</td></tr><tr><th scope="row"><a href="https://proceedings.neurips.cc/paper/2021/hash/9332c513ef44b682e9347822c2e457ac-Abstract.html">RUL</a> · <a href="https://github.com/zyh-uaiaaaa/Relative-Uncertainty-Learning">Code</a></th><td>88.98</td><td>88.75</td></tr><tr><th scope="row"><a href="https://www.ecva.net/papers/eccv_2022/papers_ECCV/html/2267_ECCV_2022_paper.php">SLS</a> · <a href="https://github.com/toharl/soft">Code</a></th><td>90.42</td><td>88.60</td></tr><tr><th scope="row"><a href="https://link.springer.com/chapter/10.1007/978-3-031-19809-0_24">EAC</a> · <a href="https://github.com/zyh-uaiaaaa/Erasing-Attention-Consistency">Code</a></th><td>89.99</td><td>89.64</td></tr></tbody></table></div>
+<p class="source">Source · <a href="https://arxiv.org/html/2101.09858v7">Review, Table II ↗</a></p>
+<p class="check"><b>Before ranking methods</b> check whether pretraining, augmentation, validation and seed selection match. A small gap between published scores alone gives no estimate of run-to-run variation.</p></section><section><h2>Design a noise experiment</h2><div class="fields"><div><h3>Native votes</h3><p>Keep the original annotator counts when possible. Compare training with the majority label against training with the vote distribution.</p></div><div><h3>Synthetic noise</h3><p>Perturb only the training labels. Save the changed image IDs, original labels, random seed and class transition rule.</p></div><div><h3>Evaluation</h3><p>Hold out the same examples. Separate results for native ambiguity and each level of injected noise. State how you chose the checkpoint.</p></div></div></section><section><h2>Where to start reading</h2><div class="sources"><article class="study"><div class="meta">
+<span class="tag inaccurate">Inaccurate</span>
+<b>ACM ICMI · 2016</b></div>
+<h3><a href="https://dl.acm.org/doi/abs/10.1145/2993148.2993165">Training deep networks for facial expression recognition with crowd-sourced label distribution</a></h3>
+<p>Each face receives multiple crowd annotations. Compare majority voting with methods that use the full distribution of votes.</p></article><article class="study"><div class="meta">
+<span class="tag inaccurate">Inaccurate</span>
+<b>ECCV · 2022</b><a href="https://github.com/zyh-uaiaaaa/Erasing-Attention-Consistency">Code ↗</a></div>
+<h3><a href="https://link.springer.com/chapter/10.1007/978-3-031-19809-0_24">Learn from All: Erasing Attention Consistency for Noisy Label Facial Expression Recognition</a></h3>
+<p>EAC uses consistency of attention under image transformations. Check how augmentations interact with ambiguous labels. </p></article><article class="study"><div class="meta">
+<span class="tag inaccurate">Inaccurate</span>
+<b>ECCV · 2022</b><a href="https://github.com/toharl/soft">Code ↗</a></div>
+<h3><a href="https://www.ecva.net/papers/eccv_2022/papers_ECCV/html/2267_ECCV_2022_paper.php">Teaching with Soft Label Smoothing for Mitigating Noisy Labels in Facial Expressions</a></h3>
+<p>SLS softens label targets using model confidence. Use the same training partition before comparing with a hard-label baseline. </p></article><article class="study"><div class="meta">
+<span class="tag inaccurate">Inaccurate</span>
+<b>Journal of Imaging · 2026</b></div>
+<h3><a href="https://doi.org/10.3390/jimaging12080350">Frequency-Guided Expert Modulation for Noisy-Label Facial Expression Recognition</a></h3>
+<p>The experiments include symmetric label noise. Match the noise level and image degradation.</p></article></div></section>
+<section id="cite"><h2>Cite the sources</h2>
+<p>Cite the review for its taxonomy and synthesis. Credit individual studies for methods, results and subsequent advances.</p>
+<p class="reference">R. Gnana Praveen, Patrick Cardinal and Eric Granger.
+<a href="https://doi.org/10.1109/TAFFC.2026.3677128">Weakly Supervised Learning for Facial Affective Behavior Analysis: A Review</a>. <em>IEEE Transactions on Affective Computing</em>, 17(2), 1521–1543, 2026.</p>
+<div class="actions"><a class="btn" href="../survey.bib" download>BibTeX ↓</a><a class="btn" href="../survey.ris" download>RIS ↓</a><a href="../#cite">View citation →</a></div></section>
+<section><h2>Explore more guides</h2><nav class="more" aria-label="Related topics"><a href="../facial-expression-recognition/">Expression recognition →</a><a href="../action-unit-detection/">Action unit detection →</a><a href="../pain-estimation/">Pain intensity estimation →</a><a href="../datasets/">Dataset guide →</a><a href="../benchmarks/">Benchmark guide →</a><a href="../recent-advances/">Recent advances →</a></nav></section>
+</div></main>
+<footer><div class="wrap row"><a href="../">← Interactive bibliography</a><a href="https://github.com/praveena2j/awesome-Weakly-Supervised-Facial-Behavior-Analysis/issues/new">Suggest a correction ↗</a><a href="#top">Back to top ↑</a></div></footer>
+</body></html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weakly supervised facial expression recognition | Facial affect research</title>
+<meta name="description" content="Choose a facial expression recognition baseline for missing labels, disputed classes or text supervision. Compare protocols on RAF-DB, FER+ and MAFW.">
+<link rel="canonical" href="https://praveena2j.github.io/weak-supervision/facial-expression-recognition/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../guide.css">
+<link rel="stylesheet" href="../topics.css">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://praveena2j.github.io/weak-supervision/facial-expression-recognition/">
+<meta property="og:title" content="Weakly supervised facial expression recognition">
+<meta property="og:description" content="Choose a facial expression recognition baseline for missing labels, disputed classes or text supervision. Compare protocols on RAF-DB, FER+ and MAFW.">
+<meta property="og:image" content="https://praveena2j.github.io/weak-supervision/preview.png">
+<meta property="og:image:alt" content="Four forms of supervision for facial analysis">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://praveena2j.github.io/weak-supervision/facial-expression-recognition/", "name": "Weakly supervised facial expression recognition", "description": "Choose a facial expression recognition baseline for missing labels, disputed classes or text supervision. Compare protocols on RAF-DB, FER+ and MAFW.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "url": "https://praveena2j.github.io/weak-supervision/", "name": "Facial affect research"}, "citation": {"@type": "ScholarlyArticle", "@id": "https://doi.org/10.1109/TAFFC.2026.3677128", "name": "Weakly Supervised Learning for Facial Affective Behavior Analysis: A Review"}}</script>
+</head>
+<body class="topic" id="top">
+<a class="skip" href="#guide">Skip to guide</a>
+<header><div class="wrap nav">
+<a class="logo" href="../"><img src="../mark.svg" width="30" height="30" alt="">Facial affect research</a>
+<nav aria-label="Research guide"><a href="../#tools">Tools</a><a href="../#library">Papers</a><a href="../#benchmarks">Benchmarks</a><a href="#cite">Cite</a><a href="https://github.com/praveena2j/awesome-Weakly-Supervised-Facial-Behavior-Analysis">GitHub ↗</a></nav>
+</div></header>
+<main id="guide">
+<div class="hero"><div class="wrap intro">
+<div><p class="eyebrow">Research guide &nbsp; / &nbsp; IEEE TAFFC 2026</p>
+<h1>Weakly supervised facial expression recognition</h1><p class="dek">Choose a facial expression recognition baseline for missing labels, disputed classes or text supervision. Compare protocols on RAF-DB, FER+ and MAFW.</p>
+<div class="actions"><a href="../?task=Expression#library" class="btn solid">Browse expression papers →</a><a href="https://arxiv.org/html/2101.09858v7">Read the review ↗</a></div></div>
+<aside class="example"><p class="eyebrow">Experiment design</p>
+<h2>What information do you have?</h2><ul><li><b>Labels for a subset</b>Preserve the same labelled examples across runs.</li><li><b>Conflicting votes</b>Keep the vote distribution if it is available.</li><li><b>Descriptions or captions</b>Record how text and images were paired.</li></ul></aside></div></div>
+<div class="wrap">
+<section><h2>How many images can you label?</h2>
+<p>Imagine a budget of 400 expressions on RAF-DB. Choose the 400 training images once, record their IDs and mark the remaining training images as unlabelled. Train a supervised reference model on those 400 examples. Then try a semi-supervised method on exactly the same subset with access to the remaining images.</p>
+<p>Run the pair again with several random subsets. A method that selects confident predictions may have very few examples of a rare class early in training. Report the number of accepted pseudo-labels by class alongside accuracy.</p>
+<p class="check"><b>A different question.</b> If you use all available labels and add a separate collection of unlabelled faces, the experiment measures the value of external data. Give this experiment its own results table.</p>
+<p class="source">Source · <a href="https://arxiv.org/html/2101.09858v7">Review, Section IV and Figure 5 ↗</a></p></section><section><h2>Choose a starting point</h2>
+<p>Ada-CM and ReMoP address partial supervision. EmotionCLIP and EmoCLIP illustrate how language can support representation learning. Check whether the downstream evaluation uses any target labels.</p><div class="sources"><article class="study"><div class="meta">
+<span class="tag incomplete">Incomplete</span>
+<b>CVPR · 2022</b><a href="https://github.com/hangyu94/Ada-CM">Code ↗</a></div>
+<h3><a href="https://ieeexplore.ieee.org/document/9880204">Towards Semi-Supervised Deep Facial Expression Recognition With an Adaptive Confidence Margin</a></h3>
+<p>Try an adaptive confidence margin when some training faces lack labels. Inspect which classes receive enough confident predictions. </p></article><article class="study"><div class="meta">
+<span class="tag incomplete">Incomplete</span>
+<b>IJCAI · 2025</b><a href="https://github.com/hangyu94/ReMoP">Code ↗</a></div>
+<h3><a href="https://ijcai.org/proceedings/2025/154">Towards Regularized Mixture of Predictions for Class-Imbalanced Semi-Supervised Facial Expression Recognition (ReMoP)</a></h3>
+<p>ReMoP addresses class imbalance in pseudo-labels. Compare the distribution of assigned labels with the labelled training subset. </p></article><article class="study"><div class="meta">
+<span class="tag indirect">Indirect</span>
+<b>CVPR · 2023</b><a href="https://github.com/Xeaver/EmotionCLIP">Code ↗</a></div>
+<h3><a href="https://arxiv.org/abs/2305.13500">Learning Emotion Representations from Verbal and Nonverbal Communication (EmotionCLIP)</a></h3>
+<p>EmotionCLIP learns from verbal and nonverbal cues. In a linear probe experiment, count the labels used to train the classifier on frozen features. </p></article><article class="study"><div class="meta">
+<span class="tag indirect">Indirect</span>
+<b>FG · 2024</b><a href="https://github.com/NickyFot/EmoCLIP">Code ↗</a></div>
+<h3><a href="https://arxiv.org/abs/2310.16640">EmoCLIP: A Vision-Language Method for Zero-Shot Video Facial Expression Recognition</a></h3>
+<p>EmoCLIP uses video descriptions. For a zero-shot test, record the descriptions used to represent each candidate emotion. </p></article></div></section><section><h2>What to include in a results table</h2><div class="fields"><div><h3>Training set</h3><p>Give the labelled image count, class distribution, source of additional faces and sampling seeds.</p></div><div><h3>Evaluation</h3><p>Identify the split, label vocabulary and metric. RAF-DB and FER+ use different class sets in the review.</p></div><div><h3>Model access</h3><p>List pretraining data, frozen layers and any target examples used to tune prompts or thresholds.</p></div></div></section>
+<section id="cite"><h2>Cite the sources</h2>
+<p>Cite the review for its taxonomy and synthesis. Credit individual studies for methods, results and subsequent advances.</p>
+<p class="reference">R. Gnana Praveen, Patrick Cardinal and Eric Granger.
+<a href="https://doi.org/10.1109/TAFFC.2026.3677128">Weakly Supervised Learning for Facial Affective Behavior Analysis: A Review</a>. <em>IEEE Transactions on Affective Computing</em>, 17(2), 1521–1543, 2026.</p>
+<div class="actions"><a class="btn" href="../survey.bib" download>BibTeX ↓</a><a class="btn" href="../survey.ris" download>RIS ↓</a><a href="../#cite">View citation →</a></div></section>
+<section><h2>Explore more guides</h2><nav class="more" aria-label="Related topics"><a href="../action-unit-detection/">Action unit detection →</a><a href="../noisy-labels/">Noisy labels →</a><a href="../pain-estimation/">Pain intensity estimation →</a><a href="../datasets/">Dataset guide →</a><a href="../benchmarks/">Benchmark guide →</a><a href="../recent-advances/">Recent advances →</a></nav></section>
+</div></main>
+<footer><div class="wrap row"><a href="../">← Interactive bibliography</a><a href="https://github.com/praveena2j/awesome-Weakly-Supervised-Facial-Behavior-Analysis/issues/new">Suggest a correction ↗</a><a href="#top">Back to top ↑</a></div></footer>
+</body></html>
