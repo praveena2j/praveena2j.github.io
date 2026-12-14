@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audio–visual fusion in PyTorch with GRJCA and HGRJCA · CPU tutorial</title>
+<meta name="description" content="Run two gated cross-attention blocks in Colab or on your CPU. Check the shapes of aligned audio and video features, inspect gate weights and add a regression head.">
+<link rel="canonical" href="https://praveena2j.github.io/grjca/pytorch-tutorial/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Try gated audio–visual fusion in PyTorch">
+<meta property="og:description" content="Explore GRJCA and HGRJCA with synthetic inputs and a CPU notebook. Follow two streams through the gates and check their gradients.">
+<meta property="og:url" content="https://praveena2j.github.io/grjca/pytorch-tutorial/">
+<meta property="og:image" content="https://praveena2j.github.io/images/GRJCA-CVPR2025.png">
+<meta property="og:image:alt" content="GRJCA gates the original video and audio features together with two cross-attention outputs.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Audio–visual fusion in PyTorch with GRJCA and HGRJCA",
+  "description": "Run both models on the CPU, inspect the video gates, check gradients and add a two-target regression head.",
+  "url": "https://praveena2j.github.io/grjca/pytorch-tutorial/",
+  "inLanguage": "en",
+  "image": "https://praveena2j.github.io/images/GRJCA-CVPR2025.png",
+  "isPartOf": {"@type":"WebSite","url":"https://praveena2j.github.io/grjca/","name":"GRJCA and HGRJCA"},
+  "citation": {"@type":"ScholarlyArticle","url":"https://doi.org/10.1109/CVPRW67362.2025.00573","name":"United We Stand, Divided We Fall: Handling Weak Complementarity for Audio-Visual Emotion Recognition in Valence-Arousal Space"},
+  "about": {"@type":"SoftwareSourceCode","codeRepository":"https://github.com/praveena2j/ABAW8","programmingLanguage":"Python","name":"ABAW8"}
+}
+</script>
+<style>
+:root{--ink:#152b38;--muted:#475f6c;--teal:#00695c;--blue:#195782;--line:#d7e4e2;--light:#ecf6f3}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header,main,footer{width:min(960px,90%);margin:auto}
+header,footer,nav,.tools{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+header,footer{padding:21px 0;justify-content:space-between;font-size:.94rem}
+header{border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);padding-bottom:38px}
+a{color:var(--blue);text-underline-offset:4px}
+a:hover{color:var(--teal)}
+a:focus-visible,input:focus-visible+label{outline:3px solid #c78422;outline-offset:4px}
+h1,h2{font:500 clamp(2.25rem,5.3vw,3.65rem)/1.1 Georgia,serif;margin:16px 0 20px;letter-spacing:-.026em;text-wrap:balance}
+h2{font-size:clamp(1.8rem,4vw,2.3rem);margin:0 0 14px}
+p{margin:12px 0;max-width:75ch}
+.tag,.eyebrow{color:var(--teal);letter-spacing:.09em;font-size:.8rem;font-weight:700;text-transform:uppercase}
+.intro{padding:34px 0 28px}
+.lede{font-size:1.21rem;color:var(--muted);line-height:1.55;max-width:68ch}
+nav{font-size:1rem;font-weight:600;margin:23px 0 17px}
+.primary{color:#fff;background:var(--teal);text-decoration:none;border-radius:5px;padding:10px 18px}
+.primary:hover{color:#fff;background:#004e45}
+.note,figcaption,small{color:var(--muted);font-size:.94rem}
+section{border-top:1px solid var(--line);padding:32px 0;display:grid;grid-template-columns:134px minmax(0,1fr);column-gap:22px}
+.tag{padding-top:8px}
+pre,code{font: .92em/1.65 ui-monospace,Menlo,Consolas,monospace}
+pre{background:#142b37;overflow:auto;max-width:100%;color:#f3f8f7;border-radius:6px;padding:17px 21px;margin:19px 0;font-size:.9rem}
+pre code{font:inherit}
+code{overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+pre .comment{color:#a6d6c8}
+table{width:100%;border-collapse:collapse;text-align:left;margin:17px 0 20px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;font-variant-numeric:tabular-nums}
+th[scope=col]{font-size:.9rem;color:var(--muted)}
+td:first-of-type{white-space:nowrap}
+figure{margin:21px 0 18px;background:#f3f8f7;padding:22px;border-radius:7px}
+figcaption{margin:12px 0 0}
+fieldset{padding:0;margin:0;border:0;min-inline-size:0}
+legend{font-weight:600;margin-bottom:12px;padding:0}
+input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
+label{display:inline-block;background:white;cursor:pointer;border:1px solid var(--teal);color:var(--teal);font-weight:600;border-radius:4px;font-size:.93rem;padding:7px 16px;margin:0 5px 2px 0}
+input:checked+label{background:var(--teal);color:white}
+#first:checked~.last,#last:checked~.first{display:none}
+.bar{display:flex;border-radius:4px;overflow:hidden;height:18px;gap:2px;margin:5px 0 7px}
+.bar span:first-child,.key span:first-child:before{background:#00695c}
+.bar span:nth-child(2),.key span:nth-child(2):before{background:#3872a0}
+.bar span:nth-child(3),.key span:nth-child(3):before{background:#bf751a}
+.key{display:flex;flex-wrap:wrap;gap:3px 17px;font-size:.9rem;font-variant-numeric:tabular-nums}
+.key span:before{content:"";display:inline-block;margin-right:6px;width:10px;height:10px;border-radius:2px}
+.key span{white-space:nowrap}
+.gates p{margin:19px 0 6px;font-weight:600}
+dt{font-weight:650;margin-top:18px}
+dd{margin:4px 0 0}
+.tools{font-size:1rem}
+@media(max-width:730px){body{font-size:16px}header,footer{gap:8px 20px}section{display:block;padding:25px 0}.tag{margin:0 0 9px;padding:0}.intro{padding:26px 0 14px}.lede{font-size:1.11rem}pre{font-size:.8rem;padding:14px}nav,.tools{gap:12px 16px}figure{padding:16px}th,td{font-size:.91rem;padding:8px 5px 8px 0}}
+@media(max-width:480px){table,tbody,tr,td,th{display:block}table{border-top:1px solid var(--line)}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}tr{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line)}td,th{border:0;padding:8px 0 3px}td:last-child{grid-column:1/-1;color:var(--muted);padding:0 0 9px}}
+@media print{.gates{display:block!important}label,input{display:none}pre{white-space:pre-wrap;color:black}figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><a href="../">← GRJCA and HGRJCA</a><a href="../#cite">Cite the paper</a></header>
+<main>
+<div class="intro">
+<div class="eyebrow">CVPR Workshops 2025 &nbsp; / &nbsp; ABAW &nbsp; / &nbsp; CPU tutorial</div>
+<h1>Audio–visual fusion in PyTorch with GRJCA and HGRJCA</h1>
+<p class="lede">Start with two synthetic clips. Follow video and audio through the gates, check whether gradients reach both streams and add a prediction head for valence and arousal.</p>
+<nav aria-label="Run the example"><a class="primary" href="https://colab.research.google.com/github/praveena2j/ABAW8/blob/main/notebooks/ABAW8_fusion.ipynb">Open in Colab ↗</a><a href="https://github.com/praveena2j/ABAW8/blob/main/notebooks/ABAW8_fusion.ipynb">View notebook</a><a href="#local">Run locally</a><a href="#gates">Explore the gates</a></nav>
+<p class="note">In a fresh Colab CPU runtime, select <strong>Run all</strong>. The notebook verifies five source files from a <a href="https://github.com/praveena2j/ABAW8/tree/e038fe4f3cd509fbc03b772c7088c9f39444ec1a/models">pinned revision</a>. It needs no GPU, Aff-Wild2 download or checkpoint.</p>
+</div>
+
+<section id="local"><div class="tag">01 / Setup</div><div>
+<h2>Run the CPU example locally</h2>
+<p>On macOS or Ubuntu, use Git and Python 3.12 with virtual environment support. Run the following in a terminal. The script tests both fusion blocks with random weights.</p>
+<pre tabindex="0"><code>git clone https://github.com/praveena2j/ABAW8.git
+cd ABAW8
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install torch
+python quickstart_fusion.py</code></pre>
+<p>Each block should print <code>(2, 300, 384)</code> and <code>both gradients OK</code>. To explore the gates in the local notebook, continue in the same environment.</p>
+<pre tabindex="0"><code>python -m pip install jupyterlab
+jupyter lab notebooks/ABAW8_fusion.ipynb</code></pre>
+</div></section>
+
+<section id="inputs"><div class="tag">02 / Inputs</div><div>
+<h2>Keep the two streams aligned</h2>
+<p>Pass video first, then audio. Use a common time grid so that matching positions describe the same moment in the same clip. The last dimension holds the channels.</p>
+<table aria-label="Input and output shapes for two clips">
+<thead><tr><th scope="col">Tensor</th><th scope="col">Batch × time × channels</th><th scope="col">Contents</th></tr></thead>
+<tbody><tr><th scope="row">Video</th><td>2 × 300 × 256</td><td>Visual features</td></tr>
+<tr><th scope="row">Audio</th><td>2 × 300 × 128</td><td>Aligned audio features</td></tr>
+<tr><th scope="row">Output</th><td>2 × 300 × 384</td><td>Fused features for each step</td></tr></tbody></table>
+<p>Run this short forward pass from the repository root. To switch variants, replace <code>GRJCA_cam()</code> with <code>HGRJCA_cam()</code>.</p>
+<pre tabindex="0" id="forward"><code>import torch
+from models.GRJCA import GRJCA_cam
+from models.HGRJCA import HGRJCA_cam
+
+torch.manual_seed(42)
+video = torch.randn(2, 300, 256)
+audio = torch.randn(2, 300, 128)
+block = GRJCA_cam().cpu().eval()
+with torch.no_grad():
+    fused = block(video, audio)
+print(fused.shape)  <span class="comment"># torch.Size([2, 300, 384])</span></code></pre>
+<p class="note">The notebook keeps gradient tracking enabled during its connectivity check. Evaluation mode disables dropout. The <code>torch.no_grad()</code> context above saves memory when you only need the output.</p>
+</div></section>
+
+<section id="gates"><div class="tag">03 / Gates</div><div>
+<h2>What does a gate select?</h2>
+<p><a href="https://github.com/praveena2j/ABAW8/blob/main/models/GRJCA.py">GRJCA</a> assigns a weight to each of three feature sources. <a href="https://github.com/praveena2j/ABAW8/blob/main/models/HGRJCA.py">HGRJCA</a> makes two mixtures first. Its final gate chooses how much to retain from each mixture.</p>
+<figure>
+<fieldset>
+<legend>Video gates · synthetic clip 1 · untrained models</legend>
+<input type="radio" name="step" id="first" checked><label for="first">Step 0</label>
+<input type="radio" name="step" id="last"><label for="last">Step 299</label>
+<div class="gates first">
+<p>GRJCA · three sources</p>
+<div class="bar" aria-hidden="true"><span style="flex:44.3"></span><span style="flex:45.4"></span><span style="flex:10.3"></span></div>
+<div class="key"><span>Input 44.3%</span><span>Round 1 45.4%</span><span>Round 2 10.3%</span></div>
+<p>HGRJCA · two stages</p>
+<div class="bar" aria-hidden="true"><span style="flex:42.1"></span><span style="flex:57.9"></span></div>
+<div class="key"><span>Stage 1 42.1%</span><span>Stage 2 57.9%</span></div>
+</div>
+<div class="gates last">
+<p>GRJCA · three sources</p>
+<div class="bar" aria-hidden="true"><span style="flex:5"></span><span style="flex:22.9"></span><span style="flex:72.1"></span></div>
+<div class="key"><span>Input 5.0%</span><span>Round 1 22.9%</span><span>Round 2 72.1%</span></div>
+<p>HGRJCA · two stages</p>
+<div class="bar" aria-hidden="true"><span style="flex:87.8"></span><span style="flex:12.2"></span></div>
+<div class="key"><span>Stage 1 87.8%</span><span>Stage 2 12.2%</span></div>
+</div>
+</fieldset>
+<figcaption>Example from the notebook with seed 42 and PyTorch 2.11.0 on CPU. Each bar sums to 100% before rounding. Values may vary across environments. Random weights reveal how the gate works. They cannot establish which stream a trained model should trust.</figcaption>
+</figure>
+<p><a href="../gated-fusion/">Try the gate sliders</a> to see how the scores change each weight. In the notebook, change <code>step</code> to inspect any of the 300 positions. A forward hook reads the logits from each video gate. Dividing them by 0.1 and applying softmax gives the mixing weights used by the released blocks.</p>
+</div></section>
+
+<section id="head"><div class="tag">04 / Output</div><div>
+<h2>From 384 features to two targets</h2>
+<p>A small regression head can map each feature vector to valence and arousal. This example uses <code>tanh</code> to bound each value between −1 and 1.</p>
+<pre tabindex="0" id="regression"><code>head = torch.nn.Sequential(
+    torch.nn.Linear(384, 2), torch.nn.Tanh()
+)
+with torch.no_grad():
+    va = head(fused)
+print(va.shape)  <span class="comment"># torch.Size([2, 300, 2])</span></code></pre>
+<p>Train the fusion block and head with labeled examples before interpreting the outputs. To compare trained methods, keep subjects disjoint across splits and evaluate valence and arousal separately.</p>
+<div class="tools"><a href="https://github.com/praveena2j/ABAW8/blob/main/docs/comparison.md">Compare five methods</a><a href="../ccc-calculator/">Explore concordance</a><a href="../aff-wild2-results/">Published Aff-Wild2 results</a></div>
+</div></section>
+
+<section id="troubleshooting"><div class="tag">Troubleshooting</div><div>
+<h2>Three checks for your own embeddings</h2>
+<dl>
+<dt>Matrix dimensions disagree</dt>
+<dd>Check the time axis. The <a href="https://github.com/praveena2j/ABAW8/blob/main/models/dense_coattn.py">temporal projections</a> use exactly 300 steps. Prepare aligned, complete windows. For features in batch × channels × time order, transpose the last two axes.</dd>
+<dt>The encoder has a different channel count</dt>
+<dd>Add a learned projection to 256 video channels or 128 audio channels. Fit the projection on the training split only. Reshaping channels into the time axis would change alignment.</dd>
+<dt>Gradients are missing</dt>
+<dd>For an input gradient check, set <code>requires_grad=True</code> on the inputs before the forward pass. Remove <code>torch.no_grad()</code> and avoid detaching intermediate tensors until after computing gradients. See the <a href="https://github.com/praveena2j/ABAW8/blob/main/quickstart_fusion.py">CPU example</a>.</dd>
+</dl>
+</div></section>
+</main>
+<footer><a href="../">← Project overview</a><a href="https://doi.org/10.1109/CVPRW67362.2025.00573">CVPR Workshops paper</a><a href="../#cite">Citation and BibTeX</a></footer>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concordance correlation coefficient (CCC) calculator for valence and arousal · GRJCA</title>
+<meta name="description" content="Calculate Lin’s concordance correlation coefficient and Pearson correlation for aligned valence or arousal sequences. Explore bias, scale and timing with synthetic examples.">
+<link rel="canonical" href="https://praveena2j.github.io/grjca/ccc-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CCC calculator for valence and arousal">
+<meta property="og:description" content="How can perfectly correlated predictions still miss the annotations? Compare concordance and correlation on your own sequences.">
+<meta property="og:url" content="https://praveena2j.github.io/grjca/ccc-calculator/">
+<meta property="og:image" content="https://praveena2j.github.io/images/GRJCA-CVPR2025.png">
+<meta property="og:image:alt" content="GRJCA audio and video fusion architecture from the companion paper">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Concordance correlation coefficient calculator for valence and arousal",
+  "url": "https://praveena2j.github.io/grjca/ccc-calculator/",
+  "description": "Compare Lin’s concordance correlation coefficient with Pearson correlation for paired annotations and predictions.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "isPartOf": {"@type":"WebPage","url":"https://praveena2j.github.io/grjca/"},
+  "citation": ["https://pubmed.ncbi.nlm.nih.gov/2720055/", "https://doi.org/10.1109/CVPRW67362.2025.00573"]
+}
+</script>
+<link rel="stylesheet" href="calculator.css">
+<script src="calculator.js" defer></script>
+</head>
+<body>
+<header><a href="../">← GRJCA and HGRJCA</a><a href="../aff-wild2-results/">Aff-Wild2 results →</a></header>
+<main>
+<div class="tag">Audio–visual emotion recognition &nbsp; / &nbsp; Evaluation</div>
+<h1>Concordance correlation coefficient calculator</h1>
+<p class="lede">A model can follow every rise and fall in arousal and still predict too high. Compare Lin’s CCC with Pearson’s <i>r</i> to see how a systematic error changes agreement.</p>
+<noscript>Enable JavaScript to calculate scores. The worked example and formula below are available without it.</noscript>
+<section id="lab" aria-label="Calculate concordance" hidden>
+<div class="examples">
+<strong>Try synthetic data</strong>
+<div class="buttons" role="group" aria-label="Synthetic examples">
+<button type="button" data-mode="offset">Offset +0.3</button>
+<button type="button" data-mode="scale">Half scale</button>
+<button type="button" data-mode="delay">One step late</button>
+<button type="button" data-mode="match">Exact match</button>
+</div>
+</div>
+<div class="workspace">
+<div class="inputs">
+<label for="pairs">Annotation and prediction</label>
+<p id="format">Paste two columns for one target, one pair per line. Use commas, tabs or spaces. Omit the header.</p>
+<textarea id="pairs" rows="8" wrap="off" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="format error" placeholder="-0.60, -0.30&#10;-0.30, 0.00"></textarea>
+<div class="actions"><button id="calculate" type="button">Calculate CCC</button><button id="clear" type="button">Clear</button></div>
+<p id="error" role="alert"></p>
+<p class="small">All calculations run in your browser. This page never uploads your data.</p>
+</div>
+<div class="panel">
+<div aria-live="polite" aria-atomic="true">
+<div class="metrics">
+<div>CCC<strong id="ccc">—</strong></div>
+<div>Pearson <i>r</i><strong id="pearson">—</strong></div>
+<div>Mean error<strong id="bias">—</strong></div>
+</div>
+<p id="message"></p>
+</div>
+<figure id="graph">
+<div class="legend"><span>Annotation</span><span>Prediction</span></div>
+<svg id="plot" viewBox="0 0 500 172" role="img" aria-label="Aligned values over time"></svg>
+<figcaption><span id="count"></span><span id="source"></span></figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section>
+<h2>Why does the score change?</h2>
+<p>The offset example uses eight synthetic annotations from −0.6 to 0.6. Adding 0.3 to every value keeps Pearson’s <i>r</i> at 1. Both sequences have variance 0.135. The difference in means adds 0.09 to the denominator, so CCC falls to <strong>0.75</strong>.</p>
+<div class="formula" aria-label="Concordance formula">
+<strong>CCC</strong> = <span><span>2 × Cov(x, y)</span><span>Var(x) + Var(y) + (μ<sub>x</sub> − μ<sub>y</sub>)²</span></span>
+</div>
+<p>Here <i>x</i> is the annotation and <i>y</i> is the prediction. Mean error is the average of <i>y − x</i>. The calculator divides covariance and both variances by the number of pairs, matching the population convention in our <a href="https://github.com/praveena2j/ABAW8/blob/main/compare_fusion.py">PyTorch comparison script</a>. Scores are rounded to four decimals.</p>
+<p>CCC ranges from −1 to 1. Identical, varying sequences score 1. When both sequences are the same constant, the denominator is zero and CCC is undefined. Other cases with a constant sequence give CCC of zero. Pearson’s <i>r</i> requires variation in both sequences.</p>
+<details>
+<summary>Reproduce the offset example in NumPy</summary>
+<pre><code>import numpy as np
+
+x = np.array([-.6, -.3, 0., .3, .6, .3, 0., -.3])
+y = x + .3
+cov = np.mean((x - x.mean()) * (y - y.mean()))
+denom = x.var() + y.var() + (x.mean() - y.mean())**2
+print(2 * cov / denom if denom else np.nan)  # 0.75</code></pre>
+</details>
+</section>
+<section>
+<h2>Before comparing models</h2>
+<p>Use a separate calculation for valence and arousal. Align timestamps, remove padding and missing labels from both columns together, and keep the same valid frames across methods. Annotations must fall in [−1, 1]. The calculator retains predictions outside that range.</p>
+<p>Each pasted row contributes equally to a single pooled score. Averaging per-video scores gives a different statistic. For a benchmark comparison, check the split, preprocessing and aggregation in the original evaluation protocol. The examples here are synthetic.</p>
+<p>See how the <a href="../aff-wild2-results/">Aff-Wild2 results</a> compare across fusion methods. For the metric, see <a href="https://pubmed.ncbi.nlm.nih.gov/2720055/">Lin (1989)</a>. For GRJCA and HGRJCA, see <a href="https://doi.org/10.1109/CVPRW67362.2025.00573">Praveen, Alam and Charton (CVPR Workshops 2025)</a>.</p>
+</section>
+</main>
+<footer><a href="../">Project overview</a><a href="../#cite">Cite the fusion paper</a></footer>
+</body>
+</html>

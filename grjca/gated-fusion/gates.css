@@ -1,0 +1,18 @@
+.lab{border-radius:12px;border:1px solid #c0dad3;background:#f3f9f6;padding:clamp(14px,3vw,32px);margin:0 0 36px}
+.lab h2,section h2{margin-top:12px}
+.lab .actions{justify-content:flex-start;gap:8px;margin:20px 0}
+.lab button{border:1px solid #87aaa4;color:var(--green);background:white;font-size:.9rem;padding:8px 12px}
+.lab button:hover,.lab button[aria-pressed=true]{background:var(--green);color:white}
+.gate{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin-top:12px}
+.gate h3{font:600 1rem/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.sliders label,.piece{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 0;margin:10px 0 9px;font-size:.93rem;color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.sliders input{margin:0;display:block;flex:0 0 100%;width:100%;height:22px;accent-color:var(--green);cursor:pointer}
+.track{flex-basis:100%;height:12px;margin:5px 0;border-radius:2px;background:#dfe9e6}
+.track i{display:block;height:100%;background:#007667;border-radius:2px}
+.piece:nth-child(2) i{background:#2e6094}.piece:nth-child(3) i{background:#a95620}
+.out{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #c0d7d2;margin:4px 0 10px;font-weight:600}
+.out strong{font:500 2rem Georgia,serif;color:#00594e;font-variant-numeric:tabular-nums}
+#equation,#hierEq{font: .92rem/1.6 ui-monospace,Menlo,monospace;color:var(--muted);margin-bottom:26px}
+.reading{background:white;padding:14px;border-left:4px solid var(--green);margin:0 0 16px}
+.lab .note{font-size:.91rem;color:var(--muted);margin:0}
+@media(max-width:685px){.gate{grid-template-columns:1fr;gap:12px}.lab .actions{gap:6px}.lab button{font-size:.84rem;padding:8px}.out{font-size:.9rem}.out strong{font-size:1.7rem}}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aff-Wild2 valence and arousal results · GRJCA and HGRJCA · ABAW 2025</title>
+<meta name="description" content="Compare the Aff-Wild2 test CCC of RJCA, DCA, GRJCA and HGRJCA from Table 2 of United We Stand, Divided We Fall. Download the scores or a LaTeX table.">
+<link rel="canonical" href="https://praveena2j.github.io/grjca/aff-wild2-results/">
+<meta property="og:url" content="https://praveena2j.github.io/grjca/aff-wild2-results/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Which fusion method improves agreement on Aff-Wild2?">
+<meta property="og:description" content="Explore four audio–visual models from the ABAW 2025 paper and compare valence and arousal separately.">
+<meta property="og:image" content="https://praveena2j.github.io/images/GRJCA-CVPR2025.png">
+<meta property="og:image:alt" content="Audio and video gating in GRJCA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="results.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Aff-Wild2 test concordance for RJCA, DCA, GRJCA and HGRJCA",
+  "url": "https://praveena2j.github.io/grjca/aff-wild2-results/",
+  "description": "Eight published test scores for valence and arousal from four audio–visual fusion methods in Table 2 of United We Stand, Divided We Fall. The data consist of aggregate concordance correlation coefficients.",
+  "creator": [
+    {"@type":"Person","name":"R. Gnana Praveen","url":"https://praveena2j.github.io/"},
+    {"@type":"Person","name":"Jahangir Alam"},
+    {"@type":"Person","name":"Eric Charton"}
+  ],
+  "variableMeasured": ["Valence CCC", "Arousal CCC"],
+  "isBasedOn": "https://doi.org/10.1109/CVPRW67362.2025.00573",
+  "citation": {
+    "@type":"ScholarlyArticle",
+    "name":"United We Stand, Divided We Fall: Handling Weak Complementarity for Audio-Visual Emotion Recognition in Valence-Arousal Space",
+    "url":"https://doi.org/10.1109/CVPRW67362.2025.00573"
+  },
+  "distribution": {
+    "@type":"DataDownload",
+    "encodingFormat":"text/csv",
+    "contentUrl":"https://praveena2j.github.io/grjca/aff-wild2-results/aff-wild2-test.csv"
+  }
+}
+</script>
+<script src="results.js" defer></script>
+</head>
+<body>
+<header><a href="../">← GRJCA &amp; HGRJCA</a><a href="../#cite">Cite the paper</a></header>
+<main>
+<div class="hero">
+<p class="tag">ABAW 2025 &nbsp; / &nbsp; Aff-Wild2 test set</p>
+<h1>Valence and arousal on Aff-Wild2</h1>
+<p class="lead">How much does gating change agreement with human annotations? Compare four audio–visual fusion methods from
+<a href="https://openaccess.thecvf.com/content/CVPR2025W/ABAW/papers/Rajasekhar_United_we_stand_Divided_we_fall_Handling_Weak_Complementarity_for_CVPRW_2025_paper.pdf#page=7">Table 2</a> of <cite>United We Stand, Divided We Fall</cite>.</p>
+</div>
+<section class="compare" aria-label="Compare two published test results" hidden id="compare">
+<div class="controls">
+<label for="reference"><span class="symbol ref"></span> Reference
+<select id="reference"></select></label>
+<button type="button" id="swap" aria-label="Swap reference and comparison methods" title="Swap methods">⇄</button>
+<label for="method"><span class="symbol target"></span> Comparison
+<select id="method"></select></label>
+</div>
+<div class="panels" id="charts"></div>
+<p class="note">Each dot plot magnifies the 0.50–0.65 range of the concordance correlation coefficient (CCC). Higher is better. Differences use the comparison score minus the reference score.</p>
+<div class="actions">
+<button type="button" id="tex">Download LaTeX for this pair</button>
+<a id="permalink" href="#compare">Link to this pair</a>
+</div>
+<p class="sr" role="status" id="summary"></p>
+</section>
+<section>
+<h2>Published test scores</h2>
+<p>HGRJCA scores 0.024 higher on valence and 0.044 higher on arousal than the reimplemented audio–visual RJCA baseline. These differences describe the reported runs. The table gives no uncertainty estimates.</p>
+<table aria-label="Table 2, selected Aff-Wild2 test results">
+<thead><tr><th scope="col">Method</th><th scope="col">Valence <span>CCC</span></th><th scope="col">Arousal <span>CCC</span></th></tr></thead>
+<tbody id="scores">
+<tr><th scope="row">RJCA <small>Reimplemented</small></th><td>0.537</td><td>0.576</td></tr>
+<tr><th scope="row">DCA <small>Reimplemented</small></th><td>0.549</td><td>0.585</td></tr>
+<tr><th scope="row">GRJCA</th><td>0.556</td><td>0.605</td></tr>
+<tr><th scope="row">HGRJCA</th><td>0.561</td><td>0.620</td></tr>
+</tbody>
+</table>
+<nav class="actions" aria-label="Data and references">
+<a href="aff-wild2-test.csv" download>All four methods (CSV)</a>
+<a href="../Praveen-ABAW-2025.bib" download>Paper (BibTeX)</a>
+<a href="../ccc-calculator/">Calculate CCC on your own data</a>
+</nav>
+</section>
+<section>
+<h2>Which result should I cite?</h2>
+<div class="notes">
+<div>
+<h3>For a method comparison</h3>
+<p>Use the test columns in <a href="https://openaccess.thecvf.com/content/CVPR2025W/ABAW/papers/Rajasekhar_United_we_stand_Divided_we_fall_Handling_Weak_Complementarity_for_CVPRW_2025_paper.pdf#page=7">Table 2</a>. The authors reimplemented recursive joint cross-attention (RJCA) and dynamic cross-attention (DCA) in the same experimental setup. GRJCA gates the original and attended features. HGRJCA also learns how to combine stages.</p>
+<p>Keep the split and input modalities fixed. The paper reports its recursion study on a different fold. The <a href="https://github.com/praveena2j/RJCMA">2024 RJCMA system</a> also used text.</p>
+</div>
+<div>
+<h3>For the competition result</h3>
+<p>The <a href="https://affective-behavior-analysis-in-the-wild.github.io/8th/">ABAW organizers</a> list <strong>DeepAVER CRIM</strong> as the runner-up in the valence–arousal track.</p>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2025W/ABAW/papers/Rajasekhar_United_we_stand_Divided_we_fall_Handling_Weak_Complementarity_for_CVPRW_2025_paper.pdf#page=8">Table 3</a> labels the team’s 0.561 and 0.620 result GRJCA. Table 2 assigns those scores to HGRJCA. Section 5.3 describes selection across six folds. Attribute second place to the team and use Table 2 for individual models.</p>
+</div>
+</div>
+<p class="source"><strong>Source</strong> &nbsp; R. Gnana Praveen, Jahangir Alam and Eric Charton. <a href="https://doi.org/10.1109/CVPRW67362.2025.00573">United We Stand, Divided We Fall: Handling Weak Complementarity for Audio-Visual Emotion Recognition in Valence-Arousal Space</a>. CVPR Workshops, 2025.</p>
+</section>
+</main>
+<footer><a href="../#demo">Try the PyTorch example</a><a href="https://github.com/praveena2j/ABAW8/blob/main/docs/comparison.md">Compare your own features ↗</a></footer>
+</body>
+</html>

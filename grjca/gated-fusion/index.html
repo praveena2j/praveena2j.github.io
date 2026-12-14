@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How gated audio–visual fusion works · GRJCA and HGRJCA explained</title>
+<meta name="description" content="Adjust the logits of a gated recursive joint cross-attention model. Trace one feature through softmax, ReLU and hierarchical gating in an interactive example.">
+<link rel="canonical" href="https://praveena2j.github.io/grjca/gated-fusion/">
+<meta property="og:url" content="https://praveena2j.github.io/grjca/gated-fusion/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How does a gate mix face and voice features?">
+<meta property="og:description" content="Compare flat and hierarchical gates in one interactive example from GRJCA and HGRJCA.">
+<meta property="og:image" content="https://praveena2j.github.io/images/GRJCA-CVPR2025.png">
+<meta property="og:image:alt" content="Audio and visual branches of the GRJCA architecture">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../aff-wild2-results/results.css">
+<link rel="stylesheet" href="gates.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Gated recursive joint cross-attention explained","url":"https://praveena2j.github.io/grjca/gated-fusion/","learningResourceType":"Interactive example","description":"Trace softmax gate weights in two audio–visual fusion architectures for continuous emotion recognition.","citation":"https://doi.org/10.1109/CVPRW67362.2025.00573","isAccessibleForFree":true,"author":{"@type":"Person","name":"R. Gnana Praveen","url":"https://praveena2j.github.io/"}}
+</script>
+<script src="gates.js" defer></script>
+</head>
+<body>
+<header><a href="../">← United We Stand, Divided We Fall</a><a href="../#cite">Cite the paper</a></header>
+<main>
+<div class="hero">
+<p class="tag">Audio–visual fusion &nbsp; / &nbsp; Interactive example</p>
+<h1>What should a gate keep?</h1>
+<p class="lead">After two rounds of cross-attention, a model has three versions of the same feature. Explore how a gate can preserve the original signal when the last update is less useful.</p>
+</div>
+<noscript>The worked example and code references below are available without JavaScript. Enable it to move the sliders.</noscript>
+<section class="lab" id="mix" aria-label="Explore gate weights" hidden>
+<p class="tag">One channel · one time step · illustrative values</p>
+<h2>Follow a video feature through the gate</h2>
+<p>The original value is <b>+0.80</b>. After the first round it is <b>+0.35</b> and after the second it is <b>−0.40</b>. Move a slider to change a gate score, also called a logit. The feature values stay fixed.</p>
+<div class="actions" aria-label="Examples" role="group">
+<button type="button" data-example="0">Even mix</button>
+<button type="button" data-example="1">Keep the input</button>
+<button type="button" data-example="2">Favor round 2</button>
+</div>
+<div class="formula" id="flat">
+<div class="gate">
+<div><h3>Three-way gate</h3><div class="sliders" id="three"></div></div>
+<div><h3>Share of the mixture</h3><div id="shares"></div></div>
+</div>
+<div class="out"><span>GRJCA output after ReLU</span><strong id="direct">0.250</strong></div>
+<p id="equation"></p>
+</div>
+<h3>How does hierarchical gating change this?</h3>
+<p>HGRJCA adds an earlier two-way mixture. A final gate blends the outputs of both stages. For a controlled comparison, this example reuses the three-way scores above for stage 2. The trained models learn their own scores.</p>
+<div class="gate">
+<div><h3>Stage 1 · two sources</h3><div class="sliders" id="early"></div></div>
+<div><h3>Final gate · two stages</h3><div class="sliders" id="late"></div></div>
+</div>
+<div id="hierShares"></div>
+<div class="out"><span>HGRJCA output after ReLU</span><strong id="hier">0.413</strong></div>
+<p id="hierEq"></p>
+<p class="reading" aria-live="polite" id="reading"></p>
+<p class="note">These examples use hand-picked inputs and scores. Neither output is an emotion prediction or an accuracy estimate.</p>
+</section>
+<section>
+<p class="tag">Worked example</p>
+<h2>From gate scores to weights</h2>
+<p>At each time step, the released code divides the gate scores by 0.1 and applies softmax. The weights sum to one and apply across all channels in the stream. The audio branch learns a separate gate.</p>
+<p>With three equal scores, GRJCA gives each source a third of the weight. Its output for this channel is (0.80 + 0.35 − 0.40) / 3 = 0.25. The ReLU operation leaves positive values unchanged and sets negative values to zero.</p>
+<p>In HGRJCA, stage 1 averages the original and first-round values when its scores are equal, giving 0.575. With equal final scores, the two stages contribute equally, giving (0.575 + 0.25) / 2 = 0.4125. Each stage applies ReLU before the final blend.</p>
+<p>Try <strong>Favor round 2</strong>. When the three-way mixture goes negative, the first stage can still carry a positive value into the hierarchical output. Whether that helps prediction depends on the trained model and the data.</p>
+</section>
+<section>
+<p class="tag">From the paper to PyTorch</p>
+<h2>Inspect a real forward pass</h2>
+<p>The <a href="../pytorch-tutorial/#gates">notebook tutorial</a> shows how to capture the gate weights at two time steps in a synthetic sequence. The implementation defines both <a href="https://github.com/praveena2j/ABAW8/blob/main/models/GRJCA.py">GRJCA</a> and <a href="https://github.com/praveena2j/ABAW8/blob/main/models/HGRJCA.py">HGRJCA</a>.</p>
+<p>For evidence on the Aff-Wild2 test set, <a href="../aff-wild2-results/">compare reported valence and arousal scores</a> from Table 2 of <a href="https://doi.org/10.1109/CVPRW67362.2025.00573">United We Stand, Divided We Fall</a>.</p>
+</section>
+</main>
+<footer><a href="../">Project overview</a><a href="../ccc-calculator/">CCC calculator</a><a href="../#cite">BibTeX and RIS</a></footer>
+</body>
+</html>

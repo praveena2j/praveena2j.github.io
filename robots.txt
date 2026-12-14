@@ -1,1 +1,2 @@
 Sitemap: https://praveena2j.github.io/weak-supervision/sitemap.xml
+Sitemap: https://praveena2j.github.io/grjca/sitemap.xml

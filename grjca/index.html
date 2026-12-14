@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GRJCA and HGRJCA · Gated audio–visual fusion for emotion recognition · CVPRW 2025</title>
-<meta name="description" content="Gated recursive joint cross-attention for continuous emotion recognition. Compare GRJCA and HGRJCA on Aff-Wild2 and try both fusion blocks in PyTorch on CPU.">
+<title>United We Stand, Divided We Fall · GRJCA and HGRJCA for emotion recognition · CVPRW 2025</title>
+<meta name="description" content="Explore gated audio–visual fusion for valence and arousal. Compare Aff-Wild2 results, calculate concordance and run GRJCA and HGRJCA in a PyTorch notebook.">
 <link rel="canonical" href="https://praveena2j.github.io/grjca/">
+<link rel="alternate" type="application/x-bibtex" href="Praveen-ABAW-2025.bib" title="BibTeX">
+<link rel="alternate" type="application/x-research-info-systems" href="Praveen-ABAW-2025.ris" title="RIS">
 <meta name="citation_title" content="United We Stand, Divided We Fall: Handling Weak Complementarity for Audio-Visual Emotion Recognition in Valence-Arousal Space">
 <meta name="citation_author" content="R. Gnana Praveen">
 <meta name="citation_author" content="Jahangir Alam">
@@ -17,7 +19,7 @@
 <meta name="citation_doi" content="10.1109/CVPRW67362.2025.00573">
 <meta name="citation_pdf_url" content="https://openaccess.thecvf.com/content/CVPR2025W/ABAW/papers/Rajasekhar_United_we_stand_Divided_we_fall_Handling_Weak_Complementarity_for_CVPRW_2025_paper.pdf">
 <meta property="og:type" content="article">
-<meta property="og:title" content="When should audio and video interact? GRJCA and HGRJCA">
+<meta property="og:title" content="United We Stand, Divided We Fall · Gated audio–visual emotion recognition">
 <meta property="og:description" content="Try two gated fusion blocks for continuous emotion recognition. Second place in the 8th ABAW valence–arousal challenge at CVPR Workshops 2025.">
 <meta property="og:url" content="https://praveena2j.github.io/grjca/">
 <meta property="og:image" content="https://praveena2j.github.io/images/GRJCA-CVPR2025.png">
@@ -29,9 +31,12 @@
   "@id":"https://doi.org/10.1109/CVPRW67362.2025.00573",
   "headline":"United We Stand, Divided We Fall: Handling Weak Complementarity for Audio-Visual Emotion Recognition in Valence-Arousal Space",
   "name":"United We Stand, Divided We Fall: Handling Weak Complementarity for Audio-Visual Emotion Recognition in Valence-Arousal Space",
+  "alternateName":"United we stand, Divided we fall: Handling Weak Complementary Relationships for Audio-Visual Emotion Recognition in Valence-Arousal Space",
+  "mainEntityOfPage":"https://praveena2j.github.io/grjca/",
+  "description":"A gated fusion approach to continuous emotion recognition that learns how much each modality should retain from its original representation and successive rounds of joint cross-attention.",
   "identifier":"10.1109/CVPRW67362.2025.00573",
   "datePublished":"2025-06-11", "pagination":"5741–5751",
-  "url":"https://praveena2j.github.io/grjca/", "sameAs":"https://doi.org/10.1109/CVPRW67362.2025.00573",
+  "url":"https://praveena2j.github.io/grjca/", "sameAs":["https://doi.org/10.1109/CVPRW67362.2025.00573","https://arxiv.org/abs/2503.12261"],
   "image":"https://praveena2j.github.io/images/GRJCA-CVPR2025.png",
   "author":[{"@type":"Person","name":"R. Gnana Praveen","url":"https://praveena2j.github.io/"},{"@type":"Person","name":"Jahangir Alam"},{"@type":"Person","name":"Eric Charton"}],
   "isPartOf":{"@type":"PublicationVolume","name":"2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops"},
@@ -42,7 +47,7 @@
 <style>
 :root{--ink:#152b38;--green:#00695c;--faint:#e4eae8;--muted:#475f6c;--blue:#195782}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);font:17px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:white}
+body{margin:0;color:var(--ink);font:17px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fdfcf8}
 main,header,footer{width:min(960px,90%);margin:auto}
 header,footer,.links{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
 header,footer{font-size:.91rem;padding:22px 0;border-bottom:1px solid var(--faint)}
@@ -74,18 +79,36 @@ pre{overflow:auto;border-radius:6px;padding:18px 22px;line-height:1.75;backgroun
 button{font:inherit;font-weight:600;font-size:.95rem;border:1px solid var(--green);background:white;color:var(--green);border-radius:5px;cursor:pointer;padding:8px 14px}
 footer{border-top:1px solid var(--faint);border-bottom:0}
 @media(max-width:650px){body{font-size:16px}.pair{display:block}td,th{padding:9px 5px}.links{gap:14px}.lede{font-size:1.1rem}header{gap:6px}.intro{padding:24px 0 16px}pre{padding:14px;font-size:.8rem}section{padding:27px 0}figure{margin-bottom:26px}}
+h1{font-size:clamp(2.35rem,5.3vw,3.8rem)}
+h1 span{font-size:.55em;display:block;margin-top:.44em;line-height:1.2;color:#334e5e;letter-spacing:-.019em}
+.intro{padding-bottom:24px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#cbdbd7;border:1px solid #cbdbd7;overflow:hidden;border-radius:12px;margin:0 0 35px}
+.tools a{text-decoration:none;padding:20px 23px;background:#f1f8f5;display:block;color:var(--ink)}
+.tools a:hover,.tools a:focus-visible{background:#e0f1ec}
+.tools a:focus-visible{outline-offset:-4px}
+.tools strong{display:flex;gap:15px;justify-content:space-between;align-items:center;font-size:1.05rem;color:var(--green)}
+.tools strong::after{content:"→"}
+.tools span{display:block;font-size:.95rem;color:#395562;margin-top:.3em;line-height:1.48}
+figure img{background:white}
+@media(max-width:650px){.tools{grid-template-columns:1fr}.tools a{padding:14px 17px}.tools strong{font-size:1rem}h1{font-size:clamp(2rem,8vw,2.65rem)}h1 span{font-size:.62em}th,td{font-size:.9rem}.links .primary{width:auto}pre{max-width:100%}body{overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
 <header><a href="../#audio-visual-learning">← R. Gnana Praveen</a><a href="#cite">Cite this paper</a></header>
 <main>
 <div class="intro">
-<div class="tag">CVPR Workshops 2025 &nbsp; / &nbsp; ABAW</div>
-<h1>Gated recursive joint cross-attention for audio–visual emotion recognition</h1>
-<p class="lede">When a face and a voice tell different stories, how much should each stream borrow from the other? GRJCA and HGRJCA learn when to retain the original features and when to use cross-attention.</p>
+<div class="tag">CVPR Workshops 2025 &nbsp; / &nbsp; ABAW 8 &nbsp; / &nbsp; 2nd place · Valence–arousal</div>
+<h1>United We Stand, Divided We Fall: <span>Handling Weak Complementarity for Audio-Visual Emotion Recognition in Valence-Arousal Space</span></h1>
+<p class="lede">When a face and a voice tell different stories, how much should each stream borrow from the other? Gated recursive joint cross-attention (GRJCA) and its hierarchical variant (HGRJCA) learn how much to keep from each step.</p>
 <p><a href="../">R. Gnana Praveen</a> &nbsp;·&nbsp; Jahangir Alam &nbsp;·&nbsp; Eric Charton<br><span class="small">Computer Research Institute of Montreal (CRIM), Canada</span></p>
-<nav class="links" aria-label="Paper resources"><a class="primary" href="https://openaccess.thecvf.com/content/CVPR2025W/ABAW/papers/Rajasekhar_United_we_stand_Divided_we_fall_Handling_Weak_Complementarity_for_CVPRW_2025_paper.pdf">Read the paper ↗</a><a href="https://github.com/praveena2j/ABAW8">GitHub</a><a href="#demo">CPU example</a><a href="#results">Results</a><a href="Praveen-ABAW-2025.bib" download>BibTeX</a></nav>
+<nav class="links" aria-label="Paper resources"><a class="primary" href="https://openaccess.thecvf.com/content/CVPR2025W/ABAW/papers/Rajasekhar_United_we_stand_Divided_we_fall_Handling_Weak_Complementarity_for_CVPRW_2025_paper.pdf">Read the paper ↗</a><a href="https://github.com/praveena2j/ABAW8">GitHub</a><a href="https://colab.research.google.com/github/praveena2j/ABAW8/blob/main/notebooks/ABAW8_fusion.ipynb">Run in Colab ↗</a><a href="#results">Results</a><a href="Praveen-ABAW-2025.bib" download>BibTeX</a></nav>
 </div>
+<nav class="tools" aria-label="Interactive research tools">
+<a href="gated-fusion/"><strong>Explore the gates</strong><span>Change a gate score and trace how the original features and two attention rounds contribute.</span></a>
+<a href="aff-wild2-results/"><strong>Compare Aff-Wild2 results</strong><span>Compare four fusion methods on the test set and export a LaTeX table or CSV file.</span></a>
+<a href="pytorch-tutorial/"><strong>Try the PyTorch notebook</strong><span>Inspect the gate weights for both models on CPU using synthetic inputs.</span></a>
+<a href="ccc-calculator/"><strong>Calculate concordance</strong><span>Paste paired predictions and labels to see how bias and timing affect CCC.</span></a>
+</nav>
 <figure>
 <a href="../images/GRJCA-CVPR2025.png"><img src="../images/GRJCA-CVPR2025.png" width="1400" height="578" alt="GRJCA sends video and audio through two joint cross-attention steps. Each stream gates the original features and both attention outputs before regression."></a>
 <figcaption>GRJCA with two attention steps. The upper path follows video features and the lower path follows audio. <a href="../images/GRJCA-CVPR2025.png">View full size</a></figcaption>
@@ -103,10 +126,12 @@ footer{border-top:1px solid var(--faint);border-bottom:0}
 <thead><tr><th scope="col">Fusion method</th><th scope="col">Valence CCC</th><th scope="col">Arousal CCC</th></tr></thead>
 <tbody><tr><td>RJCA</td><td>0.537</td><td>0.576</td></tr><tr><td>Dynamic cross-attention</td><td>0.549</td><td>0.585</td></tr><tr><td>GRJCA</td><td>0.556</td><td>0.605</td></tr></tbody>
 <tfoot><tr><td>HGRJCA</td><td>0.561</td><td>0.620</td></tr></tfoot></table>
+<p><a href="aff-wild2-results/">Compare any two methods</a> · <a href="aff-wild2-results/aff-wild2-test.csv" download>Download test scores (CSV)</a></p>
 <p class="small">Higher concordance correlation coefficients (CCC) indicate closer agreement with the annotations. Model labels follow <a href="https://openaccess.thecvf.com/content/CVPR2025W/ABAW/papers/Rajasekhar_United_we_stand_Divided_we_fall_Handling_Weak_Complementarity_for_CVPRW_2025_paper.pdf#page=7">Table 2</a>. See the <a href="https://github.com/praveena2j/ABAW8#results-on-aff-wild2">note on the team entry</a> for the different label in Table 3.</p>
 </section>
 <section id="demo">
 <h2>Try both blocks on CPU</h2>
+<p>Follow the <a href="pytorch-tutorial/">PyTorch tutorial</a> for a step-by-step look at the gates, or use the short example below.</p>
 <p>With Python and PyTorch installed, run the example on synthetic features. It checks output dimensions and gradients to both inputs without downloading Aff-Wild2 or model weights.</p>
 <pre><code>git clone https://github.com/praveena2j/ABAW8.git
 cd ABAW8
@@ -118,7 +143,8 @@ python quickstart_fusion.py</code></pre>
 <h2>Cite the paper</h2>
 <p><strong>United We Stand, Divided We Fall: Handling Weak Complementarity for Audio-Visual Emotion Recognition in Valence-Arousal Space</strong></p>
 <p>R. Gnana Praveen, Jahangir Alam and Eric Charton. IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops, 2025, pp. 5741–5751.</p>
-<nav class="links" aria-label="Citation resources"><a href="https://doi.org/10.1109/CVPRW67362.2025.00573">Published paper</a><a href="https://arxiv.org/abs/2503.12261">Preprint</a><a href="Praveen-ABAW-2025.bib" download>Download BibTeX</a><button type="button" id="copy" hidden>Copy BibTeX</button></nav>
+<nav class="links" aria-label="Citation resources"><a href="https://doi.org/10.1109/CVPRW67362.2025.00573">Published paper</a><a href="https://arxiv.org/abs/2503.12261">Preprint</a><a href="Praveen-ABAW-2025.bib" download>Download BibTeX</a><a href="Praveen-ABAW-2025.ris" download>Download RIS</a><button type="button" id="copy" hidden>Copy BibTeX</button></nav>
+<p class="small">The earlier arXiv title uses “Weak Complementary Relationships.” The downloads use the final title and page range from the IEEE proceedings.</p>
 <details><summary>View BibTeX</summary><pre id="bib">
 @inproceedings{praveen2025united,
   author    = {Praveen, R. Gnana and Alam, Jahangir and Charton, Eric},
@@ -132,7 +158,7 @@ python quickstart_fusion.py</code></pre>
 </pre></details>
 </section>
 </main>
-<footer><a href="../#audio-visual-learning">More audio–visual research</a><a href="https://github.com/praveena2j/ABAW8/issues">Questions about the code</a></footer>
+<footer><a href="../#audio-visual-learning">More audio–visual research</a><a href="https://huggingface.co/papers/2503.12261">Hugging Face paper</a><a href="https://github.com/praveena2j/ABAW8/issues">Questions about the code</a></footer>
 <script>
 const copyButton = document.getElementById('copy');
 if (navigator.clipboard) {

@@ -1,0 +1,5 @@
+dataset,split,modalities,method,implementation,valence_ccc,arousal_ccc,source_table,source_doi,bibtex_key
+Aff-Wild2,test,audio+video,RJCA,reimplemented,0.537,0.576,2,10.1109/CVPRW67362.2025.00573,praveen2025united
+Aff-Wild2,test,audio+video,DCA,reimplemented,0.549,0.585,2,10.1109/CVPRW67362.2025.00573,praveen2025united
+Aff-Wild2,test,audio+video,GRJCA,proposed,0.556,0.605,2,10.1109/CVPRW67362.2025.00573,praveen2025united
+Aff-Wild2,test,audio+video,HGRJCA,proposed,0.561,0.620,2,10.1109/CVPRW67362.2025.00573,praveen2025united
